@@ -11,7 +11,8 @@ This wiki will serve as a central resource for information related to the PRISM 
 ---
 
 > **NOTE:**  
-> Not all pages are built yet, so links may not exist below.
+> Not all pages are built yet, so links below may not exist yet.
+
 
 # Wiki contents
 

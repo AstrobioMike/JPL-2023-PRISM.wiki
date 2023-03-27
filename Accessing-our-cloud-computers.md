@@ -10,7 +10,7 @@ We are going to access our cloud computers by following the links below (these w
 That will open a screen where you need to enter a password, which we will tell you at the time. Then a screen like this will open (minus the blue arrows):
 
 <p align="center">
-<img width="50%" src="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/launch-jup-term.png">
+<img width="65%" src="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/launch-jup-term.png">
 </p>
 <br>
 <br>
@@ -18,7 +18,7 @@ That will open a screen where you need to enter a password, which we will tell y
 Now click the **files tab** at the top-left and the "**Terminal**" icon at the bottom, and we'll be in our cloud-computer command-line environment:
 
 <p align="center">
-<img width="50%" src="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/jupyter-terminal.png">
+<img width="65%" src="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/jupyter-terminal.png">
 </p>
 <br>
 <br>
@@ -27,6 +27,8 @@ And now we're ready to rock 🙂
 
 > **NOTE**  
 > On Day 2, when we are going to do our genome assembly, be sure to copy the column that will set our genome ID variable (which we'll learn about in Day 1), and paste it into the terminal window we just opened.
+
+---
 
 **CalState Northridge**
 

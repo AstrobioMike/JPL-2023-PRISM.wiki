@@ -20,4 +20,6 @@ This wiki will serve as a central resource for information related to the PRISM 
 * [**Accessing our cloud computers**](accessing-our-cloud-computers)
 * **Bioinformatics tools used**
   * **How everything was installed**
+* [**General genome assembly overview**](general-genome-assembly-overview)
+* [**Genome assembly code**](genome-assembly-code)
 * [**Citing cloud provider**](citing-cloud-provider)

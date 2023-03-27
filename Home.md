@@ -16,9 +16,8 @@ This wiki will serve as a central resource for information related to the PRISM 
 
 # Wiki contents
 
-* **Schedule**
-* **Accessing our cloud computers**
-  * **Cloud computer links**
+* [**Schedule**](schedule)
+* [**Accessing our cloud computers**](accessing-our-cloud-computers)
 * **Bioinformatics tools used**
   * **How everything was installed**
-* **Citing cloud provider**
+* [**Citing cloud provider**](citing-cloud-provider)

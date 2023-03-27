@@ -1,6 +1,6 @@
 # Thanks to ACCESS and Jetstream2!
 
-The computational infrastructure we are using is provided by [ACCESS](https://twitter.com/ACCESSforCI) and [Jetstream2](https://twitter.com/jetstream_cloud). An education proposal was submitted through the [ACCESS allocations portal](https://allocations.access-ci.org/) and resources utilized on the [Jetstream2](https://jetstream-cloud.org/) system. This should be cited as follows:
+The computational infrastructure we are using is provided by [ACCESS](https://twitter.com/ACCESSforCI) and [Jetstream2](https://twitter.com/jetstream_cloud). An education proposal was submitted through the [ACCESS allocations portal](https://allocations.access-ci.org/), and resources were utilized on the [Jetstream2](https://jetstream-cloud.org/) system. This should be cited as follows:
 
 > Computational resources were made available by Advanced Cyberinfrastructure Coordination Ecosystem: Services and Support (ACCESS) through allocation BIO230010 via Jetstream2 (Hancock et al. 2021) – both NSF-funded resources. 
 

@@ -1,0 +1,25 @@
+The workshop takes place over 2 days. Specific dates are as follows:
+
+| School(s) | Day 1 | Day 2 | Times |
+|:----|----|----|----|
+| CalState Northridge | 31-Mar (Friday) | 1-Apr (Saturday) | 9-3 PT |
+| Alabama A&M; Howard | 15-Apr (Saturday) | 22-Apr (Saturday) | 10-4 ET |
+| Cal Poly Pomona | 28-Apr (Friday) | 29 April (Saturday) | 9-3 PT |
+
+Planned breaks for days that are 9 AM to 3 PM:  
+- 10:30-10:45  
+- 12:15-12:45  
+- 1:45-2:00  
+
+Planned breaks for days that are 10 am to 4 PM:
+- 11:30-11:45
+- 1:15-1:45
+- 2:45-3:00
+
+---
+
+**Day 1** will include a comprehensive introduction to the Unix-like command line going through my [Unix Crash Course](https://astrobiomike.github.io/unix/unix-intro).
+
+**Day 2** will involve us assembling and annotating our genomes working at the command line.
+
+---

@@ -103,9 +103,14 @@ We'll look at the fastqc outputs of our quality-filtered reads after we run that
 
 **Running fastp**
 
+> **NOTE**
+> The `\` characters in codeblocks like below just tell the command-line to ignore the following return character. This is done so we can see all the code without it becoming really long on one line. The entire codeblock can be copied and pasted and it will still work properly with these included 👍
+
 ```bash
-fastp -i raw-reads/${GENOME_ID}_R1.fastq.gz -I raw-reads/${GENOME_ID}_R2.fastq.gz \
-      -o filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz -O filtered-reads/${GENOME_ID}_R2_filtered.fastq.gz \
+fastp -i raw-reads/${GENOME_ID}_R1.fastq.gz \
+      -I raw-reads/${GENOME_ID}_R2.fastq.gz \
+      -o filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz \
+      -O filtered-reads/${GENOME_ID}_R2_filtered.fastq.gz \
       --low_complexity_filter
 ```
 
@@ -146,10 +151,14 @@ First we are activating our environment that holds the programs we need:
 conda activate assembly
 ```
 
-And here is how we will start our assembly with the `spades` program:
+And here is how we will start our assembly with the `spades` program (this will take about 10-15 minutes):
 
 ```bash
-spades.py -1 filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz -2 filtered-reads/${GENOME_ID}_R2_filtered.fastq.gz --isolate -o spades-output/ -t 16 -m 55
+spades.py -1 filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz \
+          -2 filtered-reads/${GENOME_ID}_R2_filtered.fastq.gz \
+          --isolate -o spades-output/ -t 16
 ```
+
+
 
 ---

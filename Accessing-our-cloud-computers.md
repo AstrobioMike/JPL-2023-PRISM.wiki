@@ -49,6 +49,8 @@ And now we're ready to rock 🙂
 | Mackenzie Hein |  | M20203859 | `GENOME_ID="M20203859"` |
 | Marie Mirzoyan |  | M20204107 | `GENOME_ID="M20204107"` |
 | Melita Mehzabin |  | M20201246 | `GENOME_ID="M20201246"` |
+| Mike Lee |  | M2020207 | `GENOME_ID="M2020207"` |
 | Narek Karapetyan |  | M2020683 | `GENOME_ID="M2020683"` |
+| Rachel Mackelprang |  | M2020254 | `GENOME_ID="M2020254"` |
 | Serena Hernandez |  | M20204210 | `GENOME_ID="M20204210"` |
 | Vanessa Tamayo |  | M2020201 | `GENOME_ID="M2020201"` |

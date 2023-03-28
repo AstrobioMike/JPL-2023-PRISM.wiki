@@ -27,7 +27,7 @@ cd ~/genome-assembly
 **Making all the directories we are going to use to keep our files organized**
 
 ```bash
-mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads spades-output checkm2-output gtdb-output
+mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads checkm2-output gtdb-output
 ```
 
 **Copying over the starting reads**
@@ -151,14 +151,216 @@ First we are activating our environment that holds the programs we need:
 conda activate assembly
 ```
 
-And here is how we will start our assembly with the `spades` program (this will take about 10-15 minutes):
+And here is how we would run our assembly with the `spades` program. This is commented out because it can take 30 to 60 minutes on some of these.
 
 ```bash
-spades.py -1 filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz \
-          -2 filtered-reads/${GENOME_ID}_R2_filtered.fastq.gz \
-          --isolate -o spades-output/ -t 16
+# spades.py -1 filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz \
+#           -2 filtered-reads/${GENOME_ID}_R2_filtered.fastq.gz \
+#           --isolate -o spades-output/ -t 16
 ```
 
+> **CODE BREAKDOWN**
+> - `spades.py` - the base command we are using
+>   - `-1` - where we specify the forward input reads
+>   - `-2` - where we specify the reverse input reads
+>   - `--isolate` - here we are telling `spades` this is an isolate genome assembly, which adjusts some parameters it uses to make decisions while assembling
+>   - `-o` - where we specify the output directory
+>   - `-t` - where we tell spades how many jobs to run in parallel to try to speed things up
 
+Because we skipped that for time purposes, here we are going to copy over a pre-run version that was done exactly as noted above. The main output assembled file is called "contigs.fasta". Here we are making a copy of that file with a sample-specific name and putting it into the "assembly/" directory we created earlier:
+
+```bash
+cp /opt/reference-dbs/processed/${GENOME_ID}/spades-output/contigs.fasta assembly/${GENOME_ID}-spades.fasta
+```
+
+**Generating a summary of our assembly**
+
+```bash
+bit-summarize-assembly -o assembly/${GENOME_ID}-assembly-stats.tsv assembly/${GENOME_ID}-spades.fasta
+```
+
+> **CODE BREAKDOWN**
+> - `bit-summarize-assembly` - the base command we are using
+>   - `-o` - where we specify the output file name
+>   - then the positional argument is our input fasta file
+
+And we can look at that file with `cat`:
+
+```bash
+cat assembly/${GENOME_ID}-assembly-stats.tsv
+```
+
+But that's not going to be organized for us very nicely. We can use the `column` command to organize things for us a little more nicely:
+
+```bash
+column -t -s $'\t' assembly/${GENOME_ID}-assembly-stats.tsv
+```
+
+> **CODE BREAKDOWN**
+> - `column` - the base command we are using
+>   - `-t` - telling the program to try to make a table
+>   - `-s $'\t'` - this is the funny looking way we tell the program the separator it should expect is the tab character
+
+Generally speaking with a microbial genome assembly, we want the entire genome on one single contig. But this isn't really feasible, especially with short-read sequencing like we did here. But still, longer/fewer contigs is more ideal than shorter/more contigs. Different genomes will assemble differently also, however. These are just some summary metrics of what this assembly looks like. If we know what organism type our genome comes from, and we have other trusted reference genomes for that organism type, would could get an idea here of if it looks like we have the whole genome. We can also see the size of the largest and smallest contigs recovered.
+
+N50 and L50 are two common summary metrics of an assembly, which seem more confusing then they are at first (and it doesn't help their names are opposite what they should be). The [wikipedia page](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics) gives a concise example that is slightly paraphrased here:
+
+Let's say we have an assembly that is a total of 54 bases, made up of 9 contigs, with these lengths: 2, 3, 4, 5, 6, 7, 8, 9, and 10
+
+Have of that total assembly length is 27 (54 / 2), so 
+
+When talking about L50 or N50, the "50" is referring to 50% of the total assembly. 50% of this example is 27 (54 * 0.5).
+
+*L50 is a statistic stating that 50% of the entire assembly is contained in X of the largest contigs (with X being a number).* So if the length we need to meet or exceed is 27, we would add up the longest contigs until we cross that number - which would be 10 + 9 + 8 = 27. 50% of the assembly is held in 3 contigs, so the L50 would be 3.
+
+*N50 is a statistic stating that 50% of the entire assembly is contained in contigs this length or larger.* We know from above that 3 contigs are needed to reach that 50%-of-the-assembly threshold, so here we just want to report the length of the shortest of those. So the N50 would be 8 (which is the size of the contig, along with all larger contigs, that contains at least 50% of the total assembly).
+
+No metric is perfect for summarizing an assembly, but these are some of the common things that are used.
+
+Now let's exit this particular environment:
+
+```bash
+conda deactivate
+```
+
+---
+
+## Estimating the genome assembly quality
+
+We are using the program checkm2 to estimate the quality, first let's activate the proper environment:
+
+```bash
+conda activate checkm2
+```
+
+Then here is how we would run the quality estimation:
+
+```bash
+checkm2 predict --threads 16 --input assembly/${GENOME_ID}-spades.fasta --output-directory checkm2-output 
+```
+
+There are a few files produced by this, we can see them in the output folder we specified:
+
+```bash
+ls checkm2-output/
+```
+
+The primary output info we are interested in right now is in quality_report.tsv file, which we'll use the `cut` program to grab the columns we want:
+
+```bash
+cut -f 1-3 checkm2-output/quality_report.tsv
+```
+
+> **CODE BREAKDOWN**
+> - `cut` - the base command we are using
+>   - `-f` - telling the program which columns we want, when separated with a dash like this (`1-3`), it takes all in between too
+>   - the final positional argument is the file we want to act on
+
+
+As we discussed earlier on the [genome assembly overview page](genome-assembly-overview), these estimates are based upon what similar genomes look like in terms of typically single-copy genes. If all target single-copy genes are found, the estimated completeness will be 100%. If multiple copies of some of them are found, the estimated contamination will increase. These are not perfect, and it is not uncommon for a "complete", clean (not-contaminated) genome to have less than 100% estimated completeness and greater than 0% estimated contamination (maybe even up to 8 or 10%), but they are very useful summary metrics as to the overall quality. 
+
+What were the estimated completeness and contamination values for your assembly?
+
+Let's deactivate that environment:
+
+```bash
+conda deactivate
+```
+
+---
+
+## Assigning a genome-level taxonomy
+
+Here we will use the Genome Taxonomy Database (a comprehensive bacterial and archaeal taxonomic database) to assign taxonomy to our isolate genome. First let's activate the environment that holds the program we need:
+
+```bash
+conda activate gtdbtk
+```
+
+Then here is how we can run this program:
+
+```bash
+gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh -x fasta --cpus 16
+```
+
+> **CODE BREAKDOWN**
+> - `gtdbtk` - the base command we are using
+>   - `classify_wf` - a sub-command within the `gtdbtk` program we are using
+>     - `--genome_dir` - where we specify the directory holding the input genome(s) we want to classify
+>     - `--out_dir` - where we specify the output directory
+>     - `--mash_db` - where we specify a reference database that is used
+>     - `-x` - where we specify the extension of the genome files we want it to work on (here, "fasta")
+>     - `--cpus` - where we specify the number of cpus to use when it can run jobs in parallel
+
+
+Once again there is quite a bit of output produced, which we can see in the output directory:
+
+```bash
+ls gtdb-output/
+```
+
+But we are primary interested in the taxonomic classification which we can cut out of this file:
+
+```bash
+cut -f 1,2 gtdb-output/gtdbtk.bac120.summary.tsv
+```
+
+And we should see the taxonomy at all the standard ranks, from Domain ("d__") down to Species ("s__") if it was able to classify down to the species level (also note that the species designation includes the genus and species). 
+
+Now we can deactivate this environment:
+
+```bash
+conda deactivate
+```
+
+---
+
+## Annotating our assembly
+
+Genome annotation involves identifying where features like genes are located and then can also involved trying to functionally annotate those features, like adding what we think a particular gene might do.
+
+Let's activate the environment holding the program we are going to use:
+
+```bash
+conda activate bakta
+```
+
+And here is how we can run the annotation with `bakta`:
+
+```bash
+bakta --output bakta-output -t 16 assembly/${GENOME_ID}-spades.fasta
+```
+
+> **CODE BREAKDOWN**
+> - `bakta` - the base command we are using
+>   - `--output` - where we specify the output directory to store results
+>   - `-t` - where we specify how many jobs to run in parallel
+>   - the last positional argument is the input assembly fasta file
+
+Details of the `bakta` workflow can be found [here](https://github.com/oschwengers/bakta#annotation-workflow).
+
+This produces a lot of outputs as well, including multiple formats that might be helpful:
+
+```bash
+ls bakta-output/
+```
+
+A human-readable form can be found in this file, which we will print the first 10 lines and pipe (`|`) that into our `cut` command to keep it smaller and more readable just to get an idea of what this looks like:
+
+```bash
+head bakta-output/${GENOME_ID}-spades.tsv | cut -f 1-8
+```
+
+And now we can exit that environment:
+
+```bash
+conda deactivate
+```
+
+---
+
+## Ok, now what?
+
+This was all standard processing for assembling and annotating a bacterial or archaeal genome. If there were specific functions we were interested in, we could start looking for them. Or if there were specific questions we already had about our genome, like maybe how it compares to some other genomes, we could start investigating those questions. Often, if we are sequencing a new genome, this is all we might want to do for now. And next we might just want to upload our assembly and annotations to some database so that it is archived and available to the world 👍 
 
 ---

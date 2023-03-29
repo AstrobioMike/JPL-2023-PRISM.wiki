@@ -1,4 +1,10 @@
-# Thanks to ACCESS and Jetstream2!
+---
+
+> This page holds information about the providers of our cloud-computing resources, including how to cite or reference them.
+
+---
+
+## Thanks to ACCESS and Jetstream2!
 
 The computational infrastructure we are using is provided by [ACCESS](https://twitter.com/ACCESSforCI) and [Jetstream2](https://twitter.com/jetstream_cloud). An education proposal was submitted through the [ACCESS allocations portal](https://allocations.access-ci.org/), and resources were utilized on the [Jetstream2](https://jetstream-cloud.org/) system. This should be cited as follows:
 

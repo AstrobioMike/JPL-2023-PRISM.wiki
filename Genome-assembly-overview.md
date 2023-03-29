@@ -1,7 +1,15 @@
 This page provides a high-level overview of what we're going to do to assemble our genomes on Day 2.
 
+---
+
 **Page Contents**
 - [Summary figure](#summary-figure)
+- [Read-quality assessment and filtering](#read-quality-assessment-and-filtering)
+- [Assembling our genome](#assembling-our-genome)
+- [Estimating the genome assembly quality](#estimating-the-genome-assembly-quality)
+- [Assigning a genome-level taxonomy](#assigning-a-genome-level-taxonomy)
+- [Annotating our genome](#annotating-our-genome)
+---
 
 ## Summary figure
 This figure depicts a simplified overview of bacterial genome sequencing and assembly:
@@ -17,7 +25,7 @@ The below is a high-level view of the process we're going to take to go from the
 
 ---
 
-## Read quality assessment and filtering
+## Read-quality assessment and filtering
 
 Sequencers attempt to read the "sequence" of DNA letters (A,T,C, and G). They assign a sort of confidence score to each letter they read, called a [Phred quality score](https://en.wikipedia.org/wiki/Phred_quality_score). These typically range from 0-40, with higher values meaning greater confidence in the letter. This is a logarithmic scale, such that, if a base has an associated quality score of 20, there is a 1 in 100 chance that it is incorrect. If it has a score of 30, there is a 1 in 1,000 chance it is incorrect. Here is a summary table from the [wiki](https://en.wikipedia.org/wiki/Phred_quality_score):
 

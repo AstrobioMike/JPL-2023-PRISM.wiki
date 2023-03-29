@@ -38,6 +38,7 @@ mkdir -p ~/genome-assembly
 cd ~/genome-assembly
 ```
 
+<br>
 **Making all the directories we are going to use to keep our files organized**
 
 ```bash
@@ -61,6 +62,7 @@ Activating our conda environment for doing the quality control:
 conda activate qc
 ```
 
+<br>
 **Running fastqc on starting reads**
 
 ```bash
@@ -117,6 +119,7 @@ We'll look at the fastqc outputs of our quality-filtered reads after we run that
 > **REMINDER**  
 > To note again, these fastqc modules are summarized in a pass/fail fashion, but whether or not a given module is a concern for us really depends on the type of data we are working with, and often can need to be considered with other module results too. It helps to look at each of the [fastqc module documentation pages here](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/), of which many have notes about what might be expected to trigger a warning or failure when it isn't really a problem for our data.
 
+<br>
 
 **Running fastp**
 
@@ -144,6 +147,8 @@ We can see this produced new filtered read files located in the output directory
 ```bash
 ls filtered-reads/
 ```
+
+<br>
 
 **Running fastqc on filtered reads**
 

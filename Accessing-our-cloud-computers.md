@@ -1,11 +1,15 @@
 ---
 
+> This page holds the information for how we can access our cloud computers.
+
+---
+
 #### Thanks to ACCESS and Jetstream2!  
 The computational infrastructure we are using is provided by [ACCESS](https://twitter.com/ACCESSforCI) and [Jetstream2](https://twitter.com/jetstream_cloud). An education proposal was submitted through the [ACCESS allocations portal](https://allocations.access-ci.org/), and resources were utilized on the [Jetstream2](https://jetstream-cloud.org/) system. Please do not forget to [cite them](citing-cloud-provider) if appropriate anywhere.
 
 ---
 
-We are going to access our cloud computers by following the links below (these will only be available during your course). Find your name and click on it below.
+We are going to access our cloud computers by following the links below (these will only be available during your course). Find your name in the table a the bottom of this page and click on it to launch our cloud computer in your browser, then scroll back up here to continue.
 
 That will open a screen where you need to enter a password, which we will tell you at the time. Then a screen like this will open (minus the blue arrows):
 

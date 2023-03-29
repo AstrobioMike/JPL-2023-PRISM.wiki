@@ -1,4 +1,6 @@
-This page provides a high-level overview of what we're going to do to assemble our genomes on Day 2.
+--
+
+> This page provides a high-level overview of what we're going to do to assemble our genomes on Day 2.
 
 ---
 

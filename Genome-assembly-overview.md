@@ -1,5 +1,9 @@
 This page provides a high-level overview of what we're going to do to assemble our genomes on Day 2.
 
+**Page Contents**
+- [Summary figure](#summary-figure)
+
+## Summary figure
 This figure depicts a simplified overview of bacterial genome sequencing and assembly:
 
 <a href="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/genome-assembly-overview.png"><img width="95%" src="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/genome-assembly-overview.png"></a>  

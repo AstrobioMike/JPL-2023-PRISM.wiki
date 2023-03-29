@@ -1,10 +1,11 @@
+
 The workshop takes place over 2 days. Specific dates are as follows:
 
 | School(s) | Day 1 | Day 2 | Times |
 |:----|----|----|----|
-| CalState Northridge | 31-Mar (Friday) | 1-Apr (Saturday) | 9-3 PT |
-| Alabama A&M; Howard | 15-Apr (Saturday) | 22-Apr (Saturday) | 10-4 ET |
-| Cal Poly Pomona | 28-Apr (Friday) | 29 April (Saturday) | 9-3 PT |
+| **CalState Northridge** | 31-Mar (Friday) | 1-Apr (Saturday) | 9-3 PT |
+| **Alabama A&M; Howard** | 15-Apr (Saturday) | 22-Apr (Saturday) | 10-4 ET |
+| **Cal Poly Pomona** | 28-Apr (Friday) | 29 April (Saturday) | 9-3 PT |
 
 Planned breaks for days that are 9 AM to 3 PM:  
 - 10:30-10:45  

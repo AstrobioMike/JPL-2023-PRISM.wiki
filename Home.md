@@ -18,8 +18,11 @@ This wiki will serve as a central resource for information related to the PRISM 
 
 * [**Schedule**](schedule)
 * [**Accessing our cloud computers**](accessing-our-cloud-computers)
-* [**Genome assembly overview**](genome-assembly-overview)
-* [**Genome assembly code**](genome-assembly-code)
+* **Day 1**
+  * [**Unix Crash Course**](https://astrobiomike.github.io/unix/unix-intro)
+* **Day 2**
+  * [**Genome assembly overview**](genome-assembly-overview)
+  * [**Genome assembly code**](genome-assembly-code)
 * **Bioinformatics tools used**
   * **How everything was installed**
 * [**Citing cloud provider**](citing-cloud-provider)

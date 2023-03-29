@@ -1,6 +1,21 @@
 ---
 
-This page holds our code for when we assemble our genome on Day 2. A general overview of the process is described on [this page](genome-assembly-overview). To begin doing the work on this page, we first need to open up our terminal window in our specific cloud environment as detailed [on this page](accessing-our-cloud-computers). 
+> This page holds our code for when we assemble our genome on Day 2. A general overview of the process is described on [this page](genome-assembly-overview).
+
+---
+
+**Page Contents**
+- [Setting up our starting environment](#setting-up-our-starting-environment)
+- [Read-quality assessment and filtering](#read-quality-assessment-and-filtering)
+- [Running the assembly](#running-the-assembly)
+- [Estimating the genome assembly quality](#estimating-the-genome-assembly-quality)
+- [Assigning a genome-level taxonomy](#assigning-a-genome-level-taxonomy)
+- [Annotating our genome](#annotating-our-genome)
+- [Okay, now what?](#ok-now-what)
+
+---
+
+To begin doing the work on this page, we first need to open up our terminal window in our specific cloud environment as detailed [on this page](accessing-our-cloud-computers). 
 
 Before we start with this page, it is essential that we copy and paste the line next to our name in the table on [that page](accessing-our-cloud-computers) so we set an environmental variable (like we learned about in Day 1) that specifies our genome. If we don't do that, we will get errors from the code below reminding us 🙂
 
@@ -11,7 +26,6 @@ echo ${GENOME_ID}
 ```
 
 Be sure to double-check it is the ID you are supposed to have, which is also listed in that same table on [this page](accessing-our-cloud-computers). If that prints out the genome ID associated with your name, you are all set. If it prints out nothing, or the wrong genome ID, try copying and pasting the line again from the table, and let us know if the problem continues. It is important this is set up properly with **your** correct genome ID 👍
-
 
 ---
 
@@ -39,7 +53,7 @@ ls raw-reads/
 
 ---
 
-## Read quality assessment and filtering
+## Read-quality assessment and filtering
 
 Activating our conda environment for doing the quality control:
 
@@ -317,7 +331,7 @@ conda deactivate
 
 ## Annotating our genome
 
-Genome annotation involves identifying where features like genes are located and then can also involved trying to functionally annotate those features, like adding what we think a particular gene might do.
+As we discussed on the [Genome assembly overview page](genome-assembly-overview), genome annotation involves identifying where features like genes are located and then can also involved trying to functionally annotate those features, like adding what we think a particular gene might do.
 
 Let's activate the environment holding the program we are going to use:
 

@@ -74,14 +74,17 @@ fastqc -t 2 -o fastqc-outputs/ raw-reads/*.gz
 >   - `raw-reads/*.gz` - a positional argument where we specify the input reads, here using the `*` wildcard to grab everything that ends with ".gz"
 
 This produces an HTML page that we can open by clicking the Folder icon on the left bar to open the File Browser in the side window:
+<br>
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/13923308/228316085-766ad746-443a-433c-9956-2b6b25f4c8ac.png">
 </p>
 <br>
-<br>
+
 
 Then if we navigate to the `fastqc-outputs` directory, we can double-click on the files with the HTML5 icon to open them:
+
+<br>
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/13923308/228319068-79b95aa5-01ef-45c9-802a-bb90947a2621.png">
@@ -92,7 +95,6 @@ Then if we navigate to the `fastqc-outputs` directory, we can double-click on th
 <p align="center">
 <img src="https://user-images.githubusercontent.com/13923308/228319533-3d830232-94e0-4278-bc7f-28eaae9f5d86.png">
 </p>
-<br>
 <br>
 
 There are many modules included in the fastqc program, with the documentation for each linked on [this page](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/). **It is important to note that although these modules are summarized in a pass/fail fashion, those indicators are considering a specific library type where the data are completely random and diverse, which is not always the can depending on what type of sequencing we are doing.** You can imagine if we were sequencing many copies of one gene type, this would not be random and diverse and a lot of these modules may fail. So it's not necessarily a problem if something isn't green, this just provides an overview of our data from many angles. If something comes up that we do think is a problem, we can let that guide us in our quality filtering/trimming efforts.
@@ -112,12 +114,13 @@ The [Adapter content module](https://www.bioinformatics.babraham.ac.uk/projects/
 
 We'll look at the fastqc outputs of our quality-filtered reads after we run that program to see if/how they changed.
 
+> **REMINDER**  
 > To note again, these fastqc modules are summarized in a pass/fail fashion, but whether or not a given module is a concern for us really depends on the type of data we are working with, and often can need to be considered with other module results too. It helps to look at each of the [fastqc module documentation pages here](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/), of which many have notes about what might be expected to trigger a warning or failure when it isn't really a problem for our data.
 
 
 **Running fastp**
 
-> **NOTE**
+> **NOTE**  
 > The `\` characters in codeblocks like below just tell the command-line to ignore the following return character. This is done so we can see all the code without it becoming really long on one line. The entire codeblock can be copied and pasted and it will still work properly with these included 👍
 
 ```bash

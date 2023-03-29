@@ -315,7 +315,7 @@ conda deactivate
 
 ---
 
-## Annotating our assembly
+## Annotating our genome
 
 Genome annotation involves identifying where features like genes are located and then can also involved trying to functionally annotate those features, like adding what we think a particular gene might do.
 

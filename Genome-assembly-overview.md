@@ -98,5 +98,8 @@ Our primary output from this is a taxonomy assigned to our genome.
 Genome annotation involves identifying where features like genes are located in a genome sequence, and then can also involve trying to functionally annotate those features, like adding what we think a particular gene might do. The primary outputs from this include multiple file formats that describe the locations of features in our genome and if they have any functional information associated with them.
 
 ---
+---
 
-Next we will get do all of this on the [Genome assembly code page](genome-assembly-code) 👍
+**Next we will actually do all of this on the [Genome assembly code page](genome-assembly-code) 👍**
+
+---

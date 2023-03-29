@@ -21,6 +21,6 @@ Planned breaks for days that are 10 am to 4 PM:
 
 **Day 1** will include a comprehensive introduction to the Unix-like command line going through my [Unix Crash Course](https://astrobiomike.github.io/unix/unix-intro).
 
-**Day 2** will involve us assembling and annotating our genomes working at the command line.
+**Day 2** will involve us discussing the process we are going to do on the [Genome assembly overview page](genome-assembly-overview) and then assembling and annotating our genomes working at the command line on the [Genome assembly code page](genome-assembly-code).
 
 ---

@@ -1,5 +1,5 @@
 
-The computational parts of these workshops take place over 2 days on 3 separate occassions. Specific dates are as follows:
+The computational parts of these workshops take place over 2 days on 3 separate occasions. Specific dates are as follows:
 
 | School(s) | Day 1 | Day 2 | Times |
 |:----|----|----|----|

@@ -5,6 +5,7 @@
 ---
 
 **Page Contents**
+- [A super-quick introduction to conda](a-super-quick-introduction-to-conda)
 - [Setting up our starting environment](#setting-up-our-starting-environment)
 - [Read-quality assessment and filtering](#read-quality-assessment-and-filtering)
 - [Running the assembly](#running-the-assembly)
@@ -26,6 +27,47 @@ echo ${GENOME_ID}
 ```
 
 Be sure to double-check it is the ID you are supposed to have, which is also listed in that same table on [this page](accessing-our-cloud-computers). If that prints out the genome ID associated with your name, you are all set. If it prints out nothing, or the wrong genome ID, try copying and pasting the line again from the table, and let us know if the problem continues. It is important this is set up properly with **your** correct genome ID 👍
+
+---
+
+## A super-quick introduction to conda
+[Conda](https://conda.io/docs/) is a package and environment manager that is by far the easiest way to handle installing most of the tools we want to use in bioinformatics. It helps with installing things, but, just as valuable, it helps keep things in different environments. It's not unusual that some program we need to use, say `program A`,  relies on a specific version of some other program (call this `program B`). Then later, we need another program, `program C`, that needs a different specific version of `program B`. That used to be a big headache. Now we can just put `program A` and `program C` in different "environments" (sort of self-contained computing areas), and it avoids any version conflicts that would cause us problems. 
+
+As mentioned, we'll be using conda to help with this. So will be doing a lot of commands like `conda activate` and `conda deactivate`. If we are trying to run something and we're getting an error that say something like "command not found", it might be because we forgot to change the environment we were working in. 
+
+Let's look at an example. When we first connect to our cloud computer and open a terminal, the start of our prompt should say "(base)", which tells us we're in the "base" conda environment (just the general starting one).
+
+With that, if we run this to try to get the version of the `fastqc` program: 
+
+```bash
+fastqc --version
+```
+
+It will give us a command not found error.
+
+If we first enter the conda environment that holds that program, then the computer is able to find it. This happens to be in an environment called `qc`, here is how we activate it:
+
+```bash
+conda activate qc
+```
+
+Now we can use the program, here just checking the version again:
+
+```bash
+fastqc --version
+```
+
+When we are done with an environment, it is good practice to deactivate it before activating another. Here is how we do that:
+
+```bash
+conda deactivate
+```
+
+And we should see our prompt change back to "(base)" at the front.
+
+These are noted everywhere we need them below, but just convey what they are and what we're doing.
+
+You can see how all the programs and these environments were installed on [this page](bioinformatics-tools-used), and there is a more detailed [introduction to conda here](https://astrobiomike.github.io/unix/conda-intro) if interested in the future. It is definitely worth knowing about if you spend some time working at the command line 👍 
 
 ---
 

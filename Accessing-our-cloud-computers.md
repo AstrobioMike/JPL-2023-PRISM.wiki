@@ -38,7 +38,7 @@ And now we're ready to rock 🙂
 
 **CalState Northridge**
 
-Click your name to access your cloud-computer environment.
+Click your name to access your cloud-computer environment. To open in a new tab and keep this page here, use `CMD + click` on Mac or `CTRL + click` on Windows. 
 
 | User | IP | Genome ID | Code to copy and paste in terminal |
 |----|----|:----:|:----:|

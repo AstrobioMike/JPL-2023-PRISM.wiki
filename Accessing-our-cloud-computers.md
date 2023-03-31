@@ -62,3 +62,6 @@ Click your name to access your cloud-computer environment. To open in a new tab 
 | [Rachel Mackelprang](http://149.165.168.250:8000) | 149.165.168.250 | M2020254 | `GENOME_ID="M2020254"` |
 | [Serena Hernandez](http://149.165.172.36:8000) | 149.165.172.36 | M20204210 | `GENOME_ID="M20204210"` |
 | [Vanessa Tamayo](http://149.165.159.19:8000) | 149.165.159.19 | M2020201 | `GENOME_ID="M2020201"` |
+| [Martin](http://149.165.171.41:8000) | 149.165.171.41 | M2020683 | `GENOME_ID="M2020683"` |
+| [Alyssa V](http://149.165.171.64:8000) | 149.165.171.64 | M20203859 | `GENOME_ID="M20203859"` |
+| [Carolina](http://149.165.159.147:8000) | 149.165.159.147 | M2020683 | `GENOME_ID="M2020683"` |

@@ -57,7 +57,7 @@ Click your name to access your cloud-computer environment. To open in a new tab 
 | [Mackenzie Hein](http://149.165.173.138:8000) | 149.165.173.138 | M20203859 | `GENOME_ID="M20203859"` |
 | [Marie Mirzoyan](http://149.165.169.16:8000) | 149.165.169.16 | M20204107 | `GENOME_ID="M20204107"` |
 | [Melita Mehzabin](http://149.165.171.111:8000) | 149.165.171.111 | M20201246 | `GENOME_ID="M20201246"` |
-| [Mike Lee](http://149.165.171.221:8000) | 149.165.171.221 | M2020207 | `GENOME_ID="M2020207"` |
+| [Mike Lee](http://149.165.159.32:8000) | 149.165.159.32 | M2020207 | `GENOME_ID="M2020207"` |
 | [Narek Karapetyan](http://149.165.168.190:8000) | 149.165.168.190 | M2020683 | `GENOME_ID="M2020683"` |
 | [Rachel Mackelprang](http://149.165.168.250:8000) | 149.165.168.250 | M2020254 | `GENOME_ID="M2020254"` |
 | [Serena Hernandez](http://149.165.172.36:8000) | 149.165.172.36 | M20204210 | `GENOME_ID="M20204210"` |

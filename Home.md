@@ -12,10 +12,6 @@ This wiki will serve as a central resource for information related to the PRISM 
 
 ---
 
-> **NOTE:**  
-> Not all pages are built yet, so some links below may not exist yet.
-
-
 # Wiki contents
 
 * [**Schedule**](schedule)

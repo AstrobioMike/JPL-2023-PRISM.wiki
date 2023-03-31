@@ -36,25 +36,27 @@ And now we're ready to rock 🙂
 
 **CalState Northridge**
 
+Click your name to access your cloud-computer environment.
+
 | User | IP | Genome ID | Code to copy and paste in terminal |
 |----|----|:----:|:----:|
-| Alisha H |  | M20201265 | `GENOME_ID="M20201265"` |
-| Alondra Rosas |  | M20203528 | `GENOME_ID="M20203528"` |
-| Amanda |  | M20203346 | `GENOME_ID="M20203346"` |
-| Aren Nazarian |  | M20203161 | `GENOME_ID="M20203161"` |
-| Bilit Pattasseril |  | M2020612 | `GENOME_ID="M2020612"` |
-| Cameron Atighetchi |  | M20204108 | `GENOME_ID="M20204108"` |
-| Christi Thomas |  | M20202913 | `GENOME_ID="M20202913"` |
-| Clara Eseo |  | M2020528 | `GENOME_ID="M2020528"` |
-| Eleonora Sarkisyan |  | M20201256 | `GENOME_ID="M20201256"` |
-| Jessica Sandoval |  | M2020912 | `GENOME_ID="M2020912"` |
-| Karine Prasalyon |  | M20201228 | `GENOME_ID="M20201228"` |
-| Lipi Patel |  | M20203617 | `GENOME_ID="M20203617"` |
-| Mackenzie Hein |  | M20203859 | `GENOME_ID="M20203859"` |
-| Marie Mirzoyan |  | M20204107 | `GENOME_ID="M20204107"` |
-| Melita Mehzabin |  | M20201246 | `GENOME_ID="M20201246"` |
-| Mike Lee |  | M2020207 | `GENOME_ID="M2020207"` |
-| Narek Karapetyan |  | M2020683 | `GENOME_ID="M2020683"` |
-| Rachel Mackelprang |  | M2020254 | `GENOME_ID="M2020254"` |
-| Serena Hernandez |  | M20204210 | `GENOME_ID="M20204210"` |
-| Vanessa Tamayo |  | M2020201 | `GENOME_ID="M2020201"` |
+| [Alisha H](http://149.165.159.147:8000) | 149.165.159.147 | M20201265 | `GENOME_ID="M20201265"` |
+| [Alondra Rosas](http://149.165.154.219:8000) | 149.165.154.219 | M20203528 | `GENOME_ID="M20203528"` |
+| [Amanda](http://149.165.152.105:8000) | 149.165.152.105 | M20203346 | `GENOME_ID="M20203346"` |
+| [Aren Nazarian](149.165.171.41:8000) | 149.165.171.41 | M20203161 | `GENOME_ID="M20203161"` |
+| [Bilit Pattasseril](http://149.165.171.75:8000) | 149.165.171.75 | M2020612 | `GENOME_ID="M2020612"` |
+| [Cameron Atighetchi](http://149.165.170.137:8000) | 149.165.170.137 | M20204108 | `GENOME_ID="M20204108"` |
+| [Christi Thomas](http://149.165.159.156:8000) | 149.165.159.156 | M20202913 | `GENOME_ID="M20202913"` |
+| [Clara Eseo](http://149.165.159.32:8000) | 149.165.159.32 | M2020528 | `GENOME_ID="M2020528"` |
+| [Eleonora Sarkisyan](http://149.165.173.73:8000) | 149.165.173.73 | M20201256 | `GENOME_ID="M20201256"` |
+| [Jessica Sandoval](http://149.165.174.68:8000) | 149.165.174.68 | M2020912 | `GENOME_ID="M2020912"` |
+| [Karine Prasalyon](http://149.165.159.19:8000) | 149.165.159.19 | M20201228 | `GENOME_ID="M20201228"` |
+| [Lipi Patel](http://149.165.173.242:8000) | 149.165.173.242 | M20203617 | `GENOME_ID="M20203617"` |
+| [Mackenzie Hein](http://149.165.169.24:8000) | 149.165.169.24 | M20203859 | `GENOME_ID="M20203859"` |
+| [Marie Mirzoyan](http://149.165.174.63:8000) | 149.165.174.63 | M20204107 | `GENOME_ID="M20204107"` |
+| [Melita Mehzabin](http://149.165.168.153:8000) | 149.165.168.153 | M20201246 | `GENOME_ID="M20201246"` |
+| [Mike Lee](http://149.165.173.37:8000) | 149.165.173.37 | M2020207 | `GENOME_ID="M2020207"` |
+| [Narek Karapetyan](http://149.165.152.170:8000) | 149.165.152.170 | M2020683 | `GENOME_ID="M2020683"` |
+| [Rachel Mackelprang](http://149.165.168.217:8000) | 149.165.168.217 | M2020254 | `GENOME_ID="M2020254"` |
+| [Serena Hernandez](http://149.165.171.247:8000) | 149.165.171.247 | M20204210 | `GENOME_ID="M20204210"` |
+| [Vanessa Tamayo](http://149.165.170.84:8000) | 149.165.170.84 | M2020201 | `GENOME_ID="M2020201"` |

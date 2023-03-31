@@ -45,7 +45,7 @@ Click your name to access your cloud-computer environment.
 | [Alisha H](http://149.165.159.147:8000) | 149.165.159.147 | M20201265 | `GENOME_ID="M20201265"` |
 | [Alondra Rosas](http://149.165.154.219:8000) | 149.165.154.219 | M20203528 | `GENOME_ID="M20203528"` |
 | [Amanda](http://149.165.152.105:8000) | 149.165.152.105 | M20203346 | `GENOME_ID="M20203346"` |
-| [Aren Nazarian](149.165.171.41:8000) | 149.165.171.41 | M20203161 | `GENOME_ID="M20203161"` |
+| [Aren Nazarian](http://149.165.171.41:8000) | 149.165.171.41 | M20203161 | `GENOME_ID="M20203161"` |
 | [Bilit Pattasseril](http://149.165.171.75:8000) | 149.165.171.75 | M2020612 | `GENOME_ID="M2020612"` |
 | [Cameron Atighetchi](http://149.165.170.137:8000) | 149.165.170.137 | M20204108 | `GENOME_ID="M20204108"` |
 | [Christi Thomas](http://149.165.159.156:8000) | 149.165.159.156 | M20202913 | `GENOME_ID="M20202913"` |

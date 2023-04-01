@@ -74,14 +74,16 @@ ATGCAGCAAACC...
 ---
 
 ## Estimating the genome assembly quality
-It is not trivial to assess the quality of a genome assembly. And there is no individual metric that is perfect. But a very useful and the most commonly used approach involves looking at what are known as *single-copy genes* in order to estimate how "complete" we think the genome assembly is, as well as how "contaminated" we think it is (as in if we think DNA from another organism might be mixed in there).
+It is not trivial to assess the quality of a genome assembly. And there is no individual metric that is perfect. But a semi-intuitive, common approach involves looking at what are known as *single-copy genes* in order to estimate how "complete" we think the genome assembly is, as well as how "contaminated" we think it is (as in if we think DNA from another organism might be mixed in there).
 
 ### Single-copy genes
 Single-copy genes are genes that are present in exactly 1 copy in *most* reference genomes for the organism type we are looking at. For example, let's say we are working with an *E. coli* genome assembly. And we know from previous reference genomes that all *E. coli* genomes have exactly 1 copy of gene X. If we count 1 copy of gene X in our new assembly, we would consider that contributing to the genome being "complete". If we count multiple copies of gene X in our new assembly, we would consider that it may be "contaminated" with something else, because we don't usually see more than 1 copy of gene X in a single *E. coli* genome. 
 
-Doing this with 1 gene as in the above example isn't very useful, but when we do this with dozens or over a hundred single-copy genes, it becomes a much more reliable and useful metric. It's still not perfect, of course, because biology is messy and some genomes really do have multiple copies or could be missing the "single-copy" target genes we are using. And these single-copy genes can also be located near each other, somewhat skewing the confidence that their presence indicates the entire starting genome is present. 
+Doing this with 1 gene as in the above example isn't very useful, but when we do this with dozens or over a hundred single-copy genes, it becomes a much more reliable and useful metric. It's still not perfect, of course, because biology is messy and some genomes really do have multiple copies or could be missing the "single-copy" target genes we are using. And these single-copy genes can also be located near each other, somewhat skewing the confidence that their presence is necessarily indicative that the entire starting genome is present. 
 
-Regardless of those caveats, estimating completeness and contamination are very useful metrics for assessing the quality of a genome assembly. Our primary outputs from this step are estimates of completeness and contamination for our genome.
+Relatively recently, the folks who developed the gold-standard program for doing this with microbial genomes (called checkm), released [checkm2](https://github.com/chklovski/CheckM2), which is a more robust way of estimating completeness and contamination that is based on machine learning trained on a matrix of things such as functional annotations, amino-acid usage, and other properties of trusted reference genomes. 
+
+Our primary outputs from this step are estimates of completeness and contamination for our genome.
 
 ---
 

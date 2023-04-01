@@ -65,25 +65,26 @@ The process of assembly involves taking the reads we get from the sequencer, fin
 
 Because of problems like this, we don't typically get back one single contig holding an entire bacterial chromosome. It is much more common to get many, sometimes hundreds of contigs, in what can still be a "good" assembly that is very informative.
 
-The primary output of the assembly process we will move forward with will be a fasta file that holds the contigs of our assembly. The fasta format is a little similar to the fastq format described, but simplified as it only has 2 lines per entry: 1) a "contig" ID in line 1 that must be preceded by a ">" character; and then 2) the sequence in line 2. Here is an example:
+The primary output of the assembly process that we will move forward with will be a fasta file that holds the contigs of our assembly. The fasta format is a little similar to the fastq format described, but simplified as it only has 2 lines per entry: 1) a "contig" ID that must be preceded by a ">" character; and then 2) the sequence. Here is an example of the first 2 entries:
 
 ```
 >contig_1
 ATGCAGCAAACC...
+>contig_2
+GCCTATAAGACG...
 ```
-
 
 ---
 
 ## Estimating the genome assembly quality
-It is not trivial to assess the quality of a genome assembly. And there is no individual metric that is perfect. But a semi-intuitive, common approach involves looking at what are known as *single-copy genes* in order to estimate how "complete" we think the genome assembly is, as well as how "contaminated" we think it is (as in if we think DNA from another organism might be mixed in there).
+It is not trivial to assess the quality of a genome assembly. There is no individual metric that is perfect. But a semi-intuitive, common approach involves looking at what are known as *single-copy genes* in order to estimate how "complete" we think the genome assembly is, as well as how "contaminated" we think it is (as in if we think DNA from another organism might be mixed in there).
 
 ### Single-copy genes
 Single-copy genes are genes that are present in exactly 1 copy in *most* reference genomes for the organism type we are looking at. For example, let's say we are working with an *E. coli* genome assembly. And we know from previous reference genomes that all *E. coli* genomes have exactly 1 copy of gene X. If we count 1 copy of gene X in our new assembly, we would consider that contributing to the genome being "complete". If we count multiple copies of gene X in our new assembly, we would consider that it may be "contaminated" with something else, because we don't usually see more than 1 copy of gene X in a single *E. coli* genome. 
 
-Doing this with 1 gene as in the above example isn't very useful, but when we do this with dozens or over a hundred single-copy genes, it becomes a much more reliable and useful metric. It's still not perfect, of course, because biology is messy and some genomes really do have multiple copies or could be missing the "single-copy" target genes we are using. And these single-copy genes can also be located near each other, somewhat skewing the confidence that their presence is necessarily indicative that the entire starting genome is present. 
+Doing this with 1 gene as in the above example isn't very useful, but when we do this with dozens or over a hundred single-copy genes, it becomes a much more reliable and useful metric. It's still not perfect, of course, because biology is messy and some genomes really do have multiple copies or could legitimately be missing the "single-copy" target genes we are using. And these single-copy genes can also be located near each other, somewhat ruining the assumption that their presence is necessarily indicative that the entire starting genome is present in our assembly. 
 
-Relatively recently, the folks who developed the gold-standard program for doing this with microbial genomes (called checkm), released [checkm2](https://github.com/chklovski/CheckM2), which is a more robust way of estimating completeness and contamination that is based on machine learning trained on a matrix of things such as functional annotations, amino-acid usage, and other properties of trusted reference genomes. 
+Recently, the folks who developed the gold-standard program for doing this with microbial genomes (called checkm, which used the above single-copy gene method), released [checkm2](https://github.com/chklovski/CheckM2), which is a more robust way of estimating completeness and contamination that is based on machine learning trained on a matrix of things such as functional annotations, amino-acid usage, and other properties of trusted reference genomes. 
 
 Our primary outputs from this step are estimates of completeness and contamination for our genome.
 
@@ -91,7 +92,7 @@ Our primary outputs from this step are estimates of completeness and contaminati
 
 ## Assigning a genome-level taxonomy
 
-Biological taxonomy is the process of classifying organisms within a specific hierarchical structure, namely Domain, Phylum, Class, Order, Family, Genus, Species. There are multiple ways to try to assign the taxonomy of something, and particularly with microbes, in the past it had been done based on biochemical tests and observed characteristics, then shifting to using a single gene when sequencing became more prominent, and today it can also be done based on *phylogenomics*. Phylogenomics involves inferring the evolutionary relationships between organisms based on portions of their genomes. The [Genome Taxonomy Database](https://gtdb.ecogenomic.org/) has been the primary driving force in redefining the taxonomy of bacteria and archaea based on genome sequences. We will be using their database and tool to assign taxonomy to our newly assembled genomes.
+Biological taxonomy is the process of classifying organisms within a specific hierarchical structure, e.g., Domain, Phylum, Class, Order, Family, Genus, and Species (and sometimes more groupings between those). There are multiple ways to try to assign the taxonomy of something. With microbes, in the past it had been done based on biochemical tests and observed characteristics, then shifting to using a single gene when sequencing became more prominent, and today it can also be done using more of the entire genome, which is called *phylogenomics*. Phylogenomics involves inferring the evolutionary relationships between organisms based on portions of their genomes. The [Genome Taxonomy Database](https://gtdb.ecogenomic.org/) has been the primary driving force in redefining the taxonomy of bacteria and archaea based on phylogenomics. We will be using their database and tool to assign taxonomy to our newly assembled genomes.
 
 Our primary output from this is a taxonomy assigned to our genome.
 

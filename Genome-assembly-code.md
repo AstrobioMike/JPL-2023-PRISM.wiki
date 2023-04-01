@@ -125,6 +125,7 @@ conda activate qc
 ```
 
 <br>
+
 **Running fastqc on starting reads**
 
 ```bash

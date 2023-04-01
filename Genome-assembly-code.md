@@ -166,7 +166,7 @@ There are many modules included in the fastqc program, with the documentation fo
 
 Start with looking at the Basic Statistics box at the top for both the forward and reverse reads. Are there the same number of reads in each? Should that be expected?
 
-Next look at the [Per base sequence quality module](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html) for each set of reads. For these, the x-axis represents the position in the read (left being the start and right being the end), and the y-axis represents the quality score (with higher values meaning greater confidence the base is correct). From the documentation page, find out what in these figures represents the median. Then see what the mean quality score is at the start and end of the reads. Does it change? It is not unusual for the reverse reads to have lower quality scores at their ends than the forward reads have, is there any difference between the forward and reverse reads in your case?
+Next look at the [Per base sequence quality module](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html) for each set of reads. For these, the x-axis represents the position in the read (left being the start and right being the end), and the y-axis represents the quality score (with higher values meaning greater confidence the base is correct). From the [documentation page](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html), find out what in these figures represents the mean. Then see what the mean quality score is at the start and end of the reads. Does it change? It is not unusual for the reverse reads to have lower quality scores at their ends than the forward reads, is there any difference between the forward and reverse reads in your case?
 
 Many library types that use random primers (like those used in whole-genome sequencing which we've done here) will still introduce a slight bias at the start of the reads. So it is expected for this type of data that we should see a warning or even a failure for the [Per base
 sequence content module](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html).
@@ -203,7 +203,7 @@ fastp -i raw-reads/${GENOME_ID}_R1.fastq.gz \
 >   - `-I` - where we specify the reverse input reads
 >   - `-o` - where we specify the output forward reads
 >   - `-O` - where we specify the output reverse reads
->   - `--low_complexity_filter` - this filters out reads that have highly repetitive sequences that are likely not biological (described [here](https://github.com/OpenGene/fastp#low-complexity-filter)
+>   - `--low_complexity_filter` - this filters out reads that have highly repetitive sequences that are likely not biological (described [here](https://github.com/OpenGene/fastp#low-complexity-filter))
 
 We can see this produced new filtered read files located in the output directory we specified:
 
@@ -219,7 +219,7 @@ ls filtered-reads/
 fastqc -t 2 -o fastqc-outputs/ filtered-reads/*.gz
 ```
 
-Just as described above, use the file-browser on the left to open up the R1 and R2 filtered html files and take a look at them. Are there fewer reads overall now? If your data had adapters before, were they removed by the `fastp` program we used?
+Just as described above, use the file-browser on the left to open up the R1 and R2 filtered html files and take a look at them. Are there fewer reads overall now? If your data had adapters before, as noted in the Adapter content module in the fastqc page, were they removed by the `fastp` program we used?
 
 We are now done with the `qc` environment, so here we are going to deactivate it.
 
@@ -230,6 +230,8 @@ conda deactivate
 ---
 
 ## Running the assembly
+Now that we've done some generic quality filtering of our reads, we can proceed with the process of assembling our genome. As discussed, this is involves finding overlapping segments of our reads and stitching them together to make longer stretches of DNA called contigs. 
+
 First we are activating our environment that holds the programs we need:
 
 ```bash
@@ -258,7 +260,13 @@ Because we skipped that for time purposes, here we are going to copy over a pre-
 cp /opt/reference-dbs/processed/${GENOME_ID}/spades-output/contigs.fasta assembly/${GENOME_ID}-spades.fasta
 ```
 
+```bash
+ls assembly/
+```
+
 **Generating a summary of our assembly**
+
+It can be helpful to generate some summary statistics about our assembly. There is no one metric that can tell us if an assembly is good or not, but there are several things that can give us different information about it. Here is a program to generate some of those for our assembly:
 
 ```bash
 bit-summarize-assembly -o assembly/${GENOME_ID}-assembly-stats.tsv assembly/${GENOME_ID}-spades.fasta
@@ -300,7 +308,7 @@ When talking about L50 or N50, the "50" is referring to 50% of the total assembl
 
 - *N50 is a statistic stating that 50% of the entire assembly is contained in contigs X length or larger.* We know from above that 3 contigs are needed to reach that 50%-of-the-assembly threshold, so here we just want to report the length of the shortest of those. So the N50 would be 8 (which is the size of the contig, along with all larger contigs, that contains at least 50% of the total assembly).
 
-No metric is perfect for summarizing an assembly, and these numbers are really comparable across assemblies of different samples or genomes (because different genomes will assemble differently based on their content). But these are some of the common things that are used to try to summarize them.
+As mentioned, no metric is perfect for summarizing an assembly, and these numbers are really comparable across assemblies of different samples or genomes (because different genomes will assemble differently based on their content). But these are some of the common things that are used to try to summarize them.
 
 Now let's exit this particular environment:
 
@@ -318,11 +326,20 @@ We are using the program checkm2 to estimate the quality, first let's activate t
 conda activate checkm2
 ```
 
-Then here is how we would run the quality estimation:
+Then here is how we can run the quality estimation, this might take a little different amount of time for each of us, but likely no more than 5 minutes at most:
 
 ```bash
-checkm2 predict --threads 16 --input assembly/${GENOME_ID}-spades.fasta --output-directory checkm2-output 
+checkm2 predict --threads 16 --input assembly/${GENOME_ID}-spades.fasta \
+                --output-directory checkm2-output 
 ```
+
+> **CODE BREAKDOWN**
+> - `checkm2` - the base command we are using
+>   - `predict` - a sub-command of `checkm2` we are telling the program to use
+>     - `--threads` - where we can specify how many jobs to run in parallel when possible
+>     - `--input` - where we specify the input assembly file
+>     - `--output-directory` - where we specify the output directory to store the results
+
 
 There are a few files produced by this, we can see them in the output folder we specified:
 
@@ -330,7 +347,7 @@ There are a few files produced by this, we can see them in the output folder we 
 ls checkm2-output/
 ```
 
-The primary output info we are interested in right now is in quality_report.tsv file, which we'll use the `cut` program to grab the columns we want:
+The primary output info we are interested in right now is in the quality_report.tsv file, which we'll use the `cut` program to grab the columns we want:
 
 ```bash
 cut -f 1-3 checkm2-output/quality_report.tsv
@@ -341,8 +358,7 @@ cut -f 1-3 checkm2-output/quality_report.tsv
 >   - `-f` - telling the program which columns we want, when separated with a dash like this (`1-3`), it takes all in between too
 >   - the final positional argument is the file we want to act on
 
-
-As we discussed earlier on the [genome assembly overview page](genome-assembly-overview), these estimates are based upon what similar genomes look like in terms of typically single-copy genes. If all target single-copy genes are found, the estimated completeness will be 100%. If multiple copies of some of them are found, the estimated contamination will increase. These are not perfect, and it is not uncommon for a "complete", clean (not-contaminated) genome to have less than 100% estimated completeness and greater than 0% estimated contamination (maybe even up to 8 or 10%), but they are very useful summary metrics as to the overall quality. 
+As we discussed earlier on the [genome assembly overview page](genome-assembly-overview), these estimates are based upon what closely related genomes look like. But biology is messy, and it does what it wants. So these are perfect, and it is not uncommon for a "complete", clean (not-contaminated) genome to have less than 100% estimated completeness and greater than 0% estimated contamination, but they are still very useful summary metrics as to the overall quality. 
 
 What were the estimated completeness and contamination values for your assembly?
 
@@ -362,10 +378,12 @@ Here we will use the Genome Taxonomy Database (a comprehensive bacterial and arc
 conda activate gtdbtk
 ```
 
-Then here is how we can run this program:
+This might take less than a minute, or up to a few minutes for some. Here is how we can run this program:
 
 ```bash
-gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh -x fasta --cpus 16
+gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
+                   --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
+                   -x fasta --cpus 16
 ```
 
 > **CODE BREAKDOWN**
@@ -392,6 +410,12 @@ cut -f 1,2 gtdb-output/gtdbtk.bac120.summary.tsv
 
 And we should see the taxonomy at all the standard ranks, from Domain ("d__") down to Species ("s__") if it was able to classify down to the species level (also note that the species designation includes the genus and species). 
 
+If you have a species designation, go to [NCBI's genome page](https://www.ncbi.nlm.nih.gov/genome) and search for that genus and species. If you can get to a page similar [to this](https://www.ncbi.nlm.nih.gov/genome/?term=Bacillus+licheniformis), but that is appropriate for your genus and species, then you might be able to find a median value for the size of genomes that are stored in NCBI. If so, how does that reported median value compare to the genome assembly size you got? We can see that again in this file:
+
+```bash
+column -t -s $'\t' assembly/${GENOME_ID}-assembly-stats.tsv
+```
+
 Now we can deactivate this environment:
 
 ```bash
@@ -402,7 +426,7 @@ conda deactivate
 
 ## Annotating our genome
 
-As we discussed on the [Genome assembly overview page](genome-assembly-overview), genome annotation involves identifying where features like genes are located and then can also involved trying to functionally annotate those features, like adding what we think a particular gene might do.
+As we discussed on the [Genome assembly overview page](genome-assembly-overview), genome annotation involves identifying where features like genes are located, and then can also involve trying to functionally annotate those features, like adding what we think a particular gene might do.
 
 Let's activate the environment holding the program we are going to use:
 
@@ -410,7 +434,7 @@ Let's activate the environment holding the program we are going to use:
 conda activate bakta
 ```
 
-And here is how we can run the annotation with `bakta`:
+And here is how we can run the annotation with `bakta`, which might take about 10 minutes:
 
 ```bash
 bakta --output bakta-output -t 16 assembly/${GENOME_ID}-spades.fasta
@@ -446,6 +470,6 @@ conda deactivate
 
 ## Ok, now what?
 
-This was all standard processing for assembling and annotating a bacterial or archaeal genome. If there were specific functions we were interested in, we could start looking for them. Or if there were specific questions we already had about our genome, like maybe how it compares to some other genomes, we could start investigating those questions. Often, if we are sequencing a new genome, this is all we might want to do for now. And next we might just want to upload our assembly and annotations to some database so that it is archived and available to the world 👍 
+This was all standard processing for assembling and annotating a bacterial or archaeal genome. If there were specific functions we were interested in, we could start looking for them. Or if there were specific questions we already had about our genome, like maybe how it compares to some other genomes, we could start investigating those questions. Often, if we are sequencing a new genome, the above may be all we might want to do for now. And next we might just want to upload our assembly and annotations to some database so that it is archived and available to the world 👍 
 
 ---

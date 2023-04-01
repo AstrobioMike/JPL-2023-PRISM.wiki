@@ -26,7 +26,24 @@ After copying and pasting the line setting the variable for our name from [this 
 echo ${GENOME_ID}
 ```
 
-Be sure to double-check it is the ID you are supposed to have, which is also listed in that same table on [this page](accessing-our-cloud-computers). If that prints out the genome ID associated with your name, you are all set. If it prints out nothing, or the wrong genome ID, try copying and pasting the line again from the table, and let us know if the problem continues. It is important this is set up properly with **your** correct genome ID 👍
+> A note on the `{}` brackets after the `$` and before our variable name. We didn't use them yesterday when we were learning about for loops, but including them like above is useful when we will be sticking our variable together with other things – which we'll be doing on this page. 
+> 
+> For example, say we wanted to append "_table" to the end of our variable. If we try to do that without the brackets:
+> 
+> ```bash
+> echo $GENOME_ID_table
+> ```
+> 
+> It returns nothing. This is because it's trying to find a variable called "GENOME_ID_table", which doesn't exist. 
+> But if we surround the part of the string that is our variable with brackets, like this:
+> 
+> ```bash
+> echo ${GENOME_ID}_table
+> ```
+> 
+> It knows to just interpret "GENOME_ID" as a variable, and then attach the rest of the text we added.
+
+Be sure to double-check that `echo ${GENOME_ID}` is printing out the ID you are supposed to have, which is also listed in that same table on [this page](accessing-our-cloud-computers). If that prints out the genome ID associated with your name, you are all set. If it prints out nothing, or the wrong genome ID, try copying and pasting the line again from the table, and let me know if the problem continues. It is important this is set up properly with *your* correct genome ID 👍
 
 ---
 

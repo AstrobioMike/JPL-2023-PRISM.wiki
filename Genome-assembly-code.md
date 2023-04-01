@@ -79,11 +79,16 @@ cd ~/genome-assembly
 ```
 
 <br>
-**Making all the directories we are going to use to keep our files organized**
+
+**Making some of the directories we are going to use to keep our files organized**
+
+Previously, we used `mkdir` with just one argument, in order to make one directory. But we can add multiple like this to create them all at once.
 
 ```bash
-mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads checkm2-output gtdb-output
+mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads
 ```
+
+The `-p` option just tells it to do it without reporting an error to us if a directory exists already.
 
 **Copying over the starting reads**
 

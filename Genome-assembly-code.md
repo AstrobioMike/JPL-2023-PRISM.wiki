@@ -269,7 +269,8 @@ ls assembly/
 It can be helpful to generate some summary statistics about our assembly. There is no one metric that can tell us if an assembly is good or not, but there are several things that can give us different information about it. Here is a program to generate some of those for our assembly:
 
 ```bash
-bit-summarize-assembly -o assembly/${GENOME_ID}-assembly-stats.tsv assembly/${GENOME_ID}-spades.fasta
+bit-summarize-assembly -o assembly/${GENOME_ID}-assembly-stats.tsv \
+                       assembly/${GENOME_ID}-spades.fasta
 ```
 
 > **CODE BREAKDOWN**

@@ -29,7 +29,7 @@ The below is a high-level view of the process we're going to take to go from the
 
 ## Read-quality assessment and filtering
 
-Sequencers attempt to read the "sequence" of DNA letters (A,T,C, and G). They assign a sort of confidence score to each letter they read, called a [Phred quality score](https://en.wikipedia.org/wiki/Phred_quality_score). These typically range from 0-40, with higher values meaning greater confidence in the letter. This is a logarithmic scale, such that, if a base has an associated quality score of 20, there is a 1 in 100 chance that it is incorrect. If it has a score of 30, there is a 1 in 1,000 chance it is incorrect. Here is a summary table from the [wiki](https://en.wikipedia.org/wiki/Phred_quality_score):
+Sequencers attempt to read the "sequence" of DNA letters, the As, Ts, Cs, and Gs. For each base they read, they assign a quality score that serves as a measure of confidence in that base, called a [Phred quality score](https://en.wikipedia.org/wiki/Phred_quality_score). These typically range from 0-40, with higher values meaning greater confidence in the base that was called. This is a logarithmic scale, such that, if a base has an associated quality score of 20, there is a 1 in 100 chance that it is incorrect. If it has a score of 30, there is a 1 in 1,000 chance it is incorrect. Here is a summary table from the [wiki](https://en.wikipedia.org/wiki/Phred_quality_score):
 
 <br>
 <p align="center">
@@ -55,13 +55,15 @@ By definition, in this format:
 4. and the last holds the quality scores corresponding to each base in line 1
 
 
-Because read-quality can vary, we will want to perform some quality assessment and read-filtering before we start working with our data. The primary outputs from this will be a filtered set of read data in more fastq files.
+Because read-quality can vary, we will want to perform some quality assessment and read-filtering before we start working with our data. The primary outputs from this will be a filtered set of read data in new fastq files.
 
 ---
 
 ## Assembling our genome
 
-The process of assembly involves taking the reads we get from the sequencer, finding overlaps between them, and stitching them together into longer fragments of DNA we call "contigs" (for *contig*uous sequences). This is not a perfect process, however. Especially with short reads ("short" being a few hundred bases), there can be situations where there is not enough information to properly assemble things. Because of problems like this, we don't typically get back one single contig holding an entire bacterial chromosome. It is much more common to get many, sometimes hundreds of contigs, in what can still be a good assembly that is very informative.
+The process of assembly involves taking the reads we get from the sequencer, finding overlaps between them, and stitching them together into longer fragments of DNA we call "contigs" (for *contig*uous sequences). This is not a perfect process, however. Especially with short reads ("short" being a few hundred bases), there can be situations where there is not enough information to properly assemble things. 
+
+Because of problems like this, we don't typically get back one single contig holding an entire bacterial chromosome. It is much more common to get many, sometimes hundreds of contigs, in what can still be a "good" assembly that is very informative.
 
 The primary output of the assembly process we will move forward with will be a fasta file that holds the contigs of our assembly. The fasta format is a little similar to the fastq format described, but simplified as it only has 2 lines per entry: 1) a "contig" ID in line 1 that must be preceded by a ">" character; and then 2) the sequence in line 2. Here is an example:
 

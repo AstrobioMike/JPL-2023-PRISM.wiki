@@ -63,11 +63,9 @@ When we are done with an environment, it is good practice to deactivate it befor
 conda deactivate
 ```
 
-And we should see our prompt change back to "(base)" at the front.
+And we should see our prompt change back to "(base)" at the front. It will help to pay attention to what it says at the front of our prompt as we move through this page, as a way to make sure we have the correct environment activated.
 
-These are noted everywhere we need them below, but just convey what they are and what we're doing.
-
-You can see how all the programs and these environments were installed on [this page](bioinformatics-tools-used), and there is a more detailed [introduction to conda here](https://astrobiomike.github.io/unix/conda-intro) if interested in the future. It is definitely worth knowing about if you spend some time working at the command line 👍 
+You can see how all the programs and these environments were installed on [this page](bioinformatics-tools-used), and there is a more detailed [introduction to conda here](https://astrobiomike.github.io/unix/conda-intro) if interested in the future. It is definitely something worth knowing about if you spend some time working at the command line 👍 
 
 ---
 

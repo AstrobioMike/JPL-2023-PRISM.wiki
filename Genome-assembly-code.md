@@ -265,21 +265,21 @@ column -t -s $'\t' assembly/${GENOME_ID}-assembly-stats.tsv
 >   - `-t` - telling the program to try to make a table
 >   - `-s $'\t'` - this is the funny looking way we tell the program the separator it should expect is the tab character
 
-Generally speaking with a microbial genome assembly, we want the entire genome on one single contig. But this isn't really feasible, especially with short-read sequencing like we did here. But still, longer/fewer contigs is more ideal than shorter/more contigs. Different genomes will assemble differently also, however. These are just some summary metrics of what this assembly looks like. If we know what organism type our genome comes from, and we have other trusted reference genomes for that organism type, would could get an idea here of if it looks like we have the whole genome. We can also see the size of the largest and smallest contigs recovered.
+With a microbial genome, if all things were perfect, we would get the entire genome on one single contig. But this isn't really feasible, especially with short-read sequencing like we did here. But still, having fewer, longer contigs is generally speaking a better outcome than having more, shorter contigs. 
 
-N50 and L50 are two common summary metrics of an assembly, which seem more confusing then they are at first (and it doesn't help their names are opposite what they should be). The [wikipedia page](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics) gives a concise example that is slightly paraphrased here:
+These are just some summary metrics of what this assembly looks like. If we know what organism type our genome comes from, and we have other trusted reference genomes for that organism type, would could get an idea here of if it looks like we have the whole genome. We can also see the size of the largest and smallest contigs recovered.
+
+N50 and L50 are two common summary metrics of an assembly, which seem more confusing than they are at first. The [wikipedia page](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics) gives a concise example that is slightly paraphrased here:
 
 Let's say we have an assembly that is a total of 54 bases, made up of 9 contigs, with these lengths: 2, 3, 4, 5, 6, 7, 8, 9, and 10
 
-Have of that total assembly length is 27 (54 / 2), so 
+When talking about L50 or N50, the "50" is referring to 50% of the total assembly. 50% of this example is 27 (54 * 0.5). So with that marker of 27 bases in mind, let's break each of these down:
 
-When talking about L50 or N50, the "50" is referring to 50% of the total assembly. 50% of this example is 27 (54 * 0.5).
+- *L50 is a statistic stating that 50% of the entire assembly is contained in X of the largest contigs.* So if the length we need to meet or exceed is 27, we would add up the longest contigs until we cross that number - which would be 10 + 9 + 8 = 27. 50% of the assembly is held in 3 contigs, so the L50 would be 3.
 
-*L50 is a statistic stating that 50% of the entire assembly is contained in X of the largest contigs (with X being a number).* So if the length we need to meet or exceed is 27, we would add up the longest contigs until we cross that number - which would be 10 + 9 + 8 = 27. 50% of the assembly is held in 3 contigs, so the L50 would be 3.
+- *N50 is a statistic stating that 50% of the entire assembly is contained in contigs X length or larger.* We know from above that 3 contigs are needed to reach that 50%-of-the-assembly threshold, so here we just want to report the length of the shortest of those. So the N50 would be 8 (which is the size of the contig, along with all larger contigs, that contains at least 50% of the total assembly).
 
-*N50 is a statistic stating that 50% of the entire assembly is contained in contigs this length or larger.* We know from above that 3 contigs are needed to reach that 50%-of-the-assembly threshold, so here we just want to report the length of the shortest of those. So the N50 would be 8 (which is the size of the contig, along with all larger contigs, that contains at least 50% of the total assembly).
-
-No metric is perfect for summarizing an assembly, but these are some of the common things that are used.
+No metric is perfect for summarizing an assembly, and these numbers are really comparable across assemblies of different samples or genomes (because different genomes will assemble differently based on their content). But these are some of the common things that are used to try to summarize them.
 
 Now let's exit this particular environment:
 

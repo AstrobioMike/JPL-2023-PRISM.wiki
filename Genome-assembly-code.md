@@ -18,7 +18,7 @@
 
 **To begin doing the work on this page, we first need to open up our terminal window in our specific cloud environment as detailed [on this page](accessing-our-cloud-computers) and perform the step below.** 
 
-Before we start with this page, it is essential that we copy and paste the line next to our name in the table on [that page](accessing-our-cloud-computers) so we set an environmental variable (like we learned about in Day 1) that specifies our genome. If we don't do that, we will get errors from the code below reminding us 🙂
+Once we are in our terminal environment, it is essential that we copy and paste the line next to our name in the table on [that page](accessing-our-cloud-computers) so we set a variable (like we learned about in Day 1) that specifies our specific genome ID. The example code below for us to follow uses that variable, so if we don't do this, we will get errors from the code reminding us 🙂
 
 After copying and pasting the line setting the variable for our name from [this page](accessing-our-cloud-computers), we can check it is set properly like so:
 

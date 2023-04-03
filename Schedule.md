@@ -7,12 +7,12 @@ The computational parts of these workshops take place over 2 days on 3 separate 
 | **Alabama A&M; Howard** | 15-Apr (Saturday) | 22-Apr (Saturday) | 10-4 ET |
 | **Cal Poly Pomona** | 28-Apr (Friday) | 29 April (Saturday) | 9-3 PT |
 
-Planned breaks for days that are 9 AM to 3 PM:  
+Planned breaks for days that are 9 AM to 3 PM PT:  
 - 10:30-10:45  
 - 12:15-12:45  
 - 1:45-2:00  
 
-Planned breaks for days that are 10 am to 4 PM:
+Planned breaks for days that are 10 AM to 4 PM ET:
 - 11:30-11:45
 - 1:15-1:45
 - 2:45-3:00

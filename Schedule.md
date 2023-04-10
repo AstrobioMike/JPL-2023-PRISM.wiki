@@ -1,4 +1,6 @@
 
+<!-- 
+
 The computational parts of these workshops take place over 2 days on 3 separate occasions. Specific dates are as follows:
 
 | School(s) | Day 1 | Day 2 | Times |
@@ -6,16 +8,37 @@ The computational parts of these workshops take place over 2 days on 3 separate 
 | **CalState Northridge** | 31-Mar (Friday) | 1-Apr (Saturday) | 9-3 PT |
 | **Alabama A&M; Howard** | 15-Apr (Saturday) | 22-Apr (Saturday) | 10-4 ET |
 | **Cal Poly Pomona** | 28-Apr (Friday) | 29 April (Saturday) | 9-3 PT |
+-->
 
+**Alabama A&M and Howard**
+
+| Day | Date | Time |
+|---|----|----|
+| Day 1 | 15-Apr (Saturday) | 10:00 AM - 2:30 PM ET |
+| Day 2 | 22-Apr (Saturday) | 10:00 AM - 1:00 PM ET |
+
+Planned breaks are:
+- 11:30-11:45
+- 1:00-1:30
+
+---
+
+> Mike will be free to chat during any breaks and after scheduled ending times. This can include chats about any of the conceptual things we went over, setting things up on your own computer, or anything else!
+
+
+<!--
 Planned breaks for days that are 9 AM to 3 PM PT:  
 - 10:30-10:45  
 - 12:15-12:45  
 - 1:45-2:00  
 
+
 Planned breaks for days that are 10 AM to 4 PM ET:
 - 11:30-11:45
 - 1:15-1:45
 - 2:45-3:00
+
+-->
 
 ---
 

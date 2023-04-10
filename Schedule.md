@@ -1,3 +1,10 @@
+<!--
+Notes for Mike
+
+For the CalState Northridge in-person days, we were up to awk at 12:15 break start (that two 90 minute blocks, so 3 hours not counting breaks to get to awk). And finished the whole intro at 2:20, so 80 minutes more (not counting breaks). That's 4 hours and 20 minutes to do the whole intro (not counting breaks).
+
+-->
+
 
 <!-- 
 

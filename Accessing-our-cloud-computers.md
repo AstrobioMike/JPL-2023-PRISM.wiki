@@ -91,3 +91,10 @@ Click your name to access your cloud-computer environment. To open in a new tab 
 | [Mike Lee](http://149.165.171.111:8000) | 149.165.171.111 | M20201244 | `GENOME_ID="M20201244"` |
 | [Lisa Guan](http://149.165.168.250:8000) | 149.165.168.250 | M20203695 | `GENOME_ID="M20203695"` |
 | [Akemi Hinzer](http://149.165.174.13:8000) | 149.165.174.13 | M20201281 | `GENOME_ID="M20201281"` |
+
+<!--
+Backups available for 15-Apr
+149.165.169.56
+149.165.169.109
+149.165.172.175
+-->

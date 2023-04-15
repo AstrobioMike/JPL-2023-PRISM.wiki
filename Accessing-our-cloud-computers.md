@@ -62,6 +62,7 @@ Click your name to access your cloud-computer environment. To open in a new tab 
 | [Tyhane Bedgood](http://149.165.159.156:8000) | 149.165.159.156 | M2020469 | `GENOME_ID="M2020469"` |
 | [Whitney Spencer](http://149.165.169.16:8000) | 149.165.169.16 | M20201293 | `GENOME_ID="M20201293"` |
 
+---
 
 **Howard**
 
@@ -78,6 +79,8 @@ Click your name to access your cloud-computer environment. To open in a new tab 
 | [Taylor Lofton](http://149.165.172.184:8000) | 149.165.172.184 | M2020890 | `GENOME_ID="M2020890"` |
 | [Victoria Porter](http://149.165.171.248:8000) | 149.165.171.248 | M2020795 | `GENOME_ID="M2020795"` |
 | [Vincent Madhlopa](http://149.165.171.223:8000) | 149.165.171.223 | M20201254 | `GENOME_ID="M20201254"` |
+
+---
 
 **Others**
 

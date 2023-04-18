@@ -52,7 +52,7 @@ By definition, in this format:
 1. the first line must begin with an '@' character followed by a unique ID
 2. the second line is the sequence
 3. the third line must start with a '+' character (and needn't hold anything else)
-4. and the last holds the quality scores corresponding to each base in line 1
+4. and the last holds the quality scores corresponding to each base in line 2, with numbers encoded as single characters
 
 
 Because read-quality can vary, we will want to perform some quality assessment and read-filtering before we start working with our data. The primary outputs from this will be a filtered set of read data in new fastq files.

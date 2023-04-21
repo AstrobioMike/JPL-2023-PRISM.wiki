@@ -30,20 +30,20 @@ The computational parts of these workshops take place over 2 days on 3 separate 
 **CalState Northridge**
 | Day | Date | Time (**PT**) | Planned Breaks (**PT**) |
 |----|----|----|----|
-| Day 1 | 31-Mar (Friday)  | 9-2:30 PT | 10:30-10:45; 12:15-12:45; 1:45-2:00 PT | 
-| Day 2 | 1-Apr (Saturday) | 9-12:00 PT | 10:30-10:45 PT |
+| Day 1 | 31-Mar (Friday)  | 9:00-2:30 PT | 10:30-10:45; 12:15-12:45; 1:45-2:00 PT | 
+| Day 2 | 1-Apr (Saturday) | 9:00-12:00 PT | 10:30-10:45 PT |
 
 **Alabama A&M and Howard**
 | Day | Date | Time (**ET**) | Planned Breaks (**ET**) |
 |----|----|----|----|
-| Day 1 | 15-Apr (Saturday) | 10-2:30 ET | 11:30-11:45; 1:00-1:30 ET | 
-| Day 2 | 22-Apr (Saturday) | 10-1:00 ET | 11:30-11:45 |
+| Day 1 | 15-Apr (Saturday) | 10:00-2:30 ET | 11:30-11:45; 1:00-1:30 ET | 
+| Day 2 | 22-Apr (Saturday) | 10:00-1:00 ET | 11:30-11:45 |
 
 **CalPolyPomona**
 | Day | Date | Time (**PT**) | Planned Breaks (**PT**) |
 |----|----|----|----|
-| Day 1 | 28-Apr (Friday) | \<pending\> | \<pending\> | 
-| Day 2 | 29-Apr (Saturday) | \<pending\> | \<pending\> |
+| Day 1 | 28-Apr (Friday) | 9:00-12:00; 2:00-4:00 PT | 10:30-10:45; 12:00-2:00 PT | 
+| Day 2 | 29-Apr (Saturday) | 9:00-12:30 PT | 10:30-10:45 PT|
 
 
 ---

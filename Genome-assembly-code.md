@@ -184,7 +184,7 @@ We'll look at the fastqc outputs of our quality-filtered reads after we run that
 
 <br>
 
-**Running fastp**
+**Running fastp to quality-filter our reads**
 
 > **NOTE**  
 > The `\` characters in codeblocks like below just tell the command-line to ignore the following return character. This is done so we can see all the code without it becoming really long on one line. The entire codeblock can be copied and pasted and it will still work properly with these included 👍
@@ -238,7 +238,7 @@ First we are activating our environment that holds the programs we need:
 conda activate assembly
 ```
 
-And here is how we would run our assembly with the `spades` program. This is commented out because it can take 30 to 60 minutes on some of these.
+And here is how we would run our assembly with the `spades` program. This is commented out because it can take 30 to 60 minutes on some of our genomes.
 
 ```bash
 # spades.py -1 filtered-reads/${GENOME_ID}_R1_filtered.fastq.gz \

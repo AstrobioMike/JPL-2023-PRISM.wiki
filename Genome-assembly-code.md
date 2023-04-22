@@ -102,7 +102,8 @@ cd ~/genome-assembly
 Previously, we used `mkdir` with just one argument, in order to make one directory. But we can add multiple like this to create them all at once.
 
 ```bash
-mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads gtdb-output
+mkdir -p raw-reads fastqc-outputs assembly annotations \
+         filtered-reads gtdb-output bakta-output
 ```
 
 The `-p` option just tells it to do it without reporting an error to us if a directory exists already, which can be helpful if we end up running this line again for any reason.
@@ -462,18 +463,13 @@ conda deactivate
 
 ## Annotating our genome
 
-As we discussed on the [Genome assembly overview page](genome-assembly-overview), genome annotation involves identifying where features like genes are located, and then can also involve trying to functionally annotate those features, like adding what we think a particular gene might do.
+As we discussed on the [Genome assembly overview page](genome-assembly-overview), genome annotation involves identifying where features like genes are located, and then can also involve trying to functionally annotate those features, like adding what we think a particular gene might do. 
 
-Let's activate the environment holding the program we are going to use:
-
-```bash
-conda activate bakta
-```
-
-And here is how we can run the annotation with `bakta`, which might take about 10 minutes:
+This is another step that can take up to 30 minutes for some of our genomes, so instead of running it live, we are going to copy over the primary output table to take a look at it, but here is how we would activate the environment it is in and run it:
 
 ```bash
-bakta --output bakta-output -t 16 assembly/${GENOME_ID}-spades.fasta
+# conda activate bakta
+# bakta --output bakta-output -t 16 assembly/${GENOME_ID}-spades.fasta
 ```
 
 > **CODE BREAKDOWN**
@@ -484,22 +480,17 @@ bakta --output bakta-output -t 16 assembly/${GENOME_ID}-spades.fasta
 
 Details of the `bakta` workflow can be found [here](https://github.com/oschwengers/bakta#annotation-workflow).
 
-This produces a lot of outputs as well, including multiple formats that might be helpful:
+This produces quite a few outputs, mostly multiple formats of the annotations that might be useful to have for different downstream programs. But here is copying over the primary output table the above command produced:
 
 ```bash
-ls bakta-output/
+cp /opt/reference-dbs/processed/${GENOME_ID}/bakta-output/${GENOME_ID}-spades.tsv \
+   bakta-output/
 ```
 
-A human-readable form can be found in this file, which we will print the first 10 lines and pipe (`|`) that into our `cut` command to keep it smaller and more readable just to get an idea of what this looks like:
+To get an idea of what these annotations look like, we'll print out the first 10 lines with `head`, and then pipe (`|`) that into our `cut` command to keep it smaller and more readable:
 
 ```bash
-head bakta-output/${GENOME_ID}-spades.tsv | cut -f 1-8
-```
-
-And now we can exit that environment:
-
-```bash
-conda deactivate
+head bakta-output/${GENOME_ID}-spades.tsv | cut -f 1-8 | column -t -s $'\t'
 ```
 
 ---

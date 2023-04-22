@@ -65,7 +65,7 @@ The process of assembly involves taking the reads we get from the sequencer, fin
 
 Because of problems like this, we don't typically get back one single contig holding an entire bacterial chromosome. It is much more common to get many, sometimes hundreds of contigs, in what can still be a "good" assembly that is very informative.
 
-The primary output of the assembly process that we will move forward with will be a fasta file that holds the contigs of our assembly. The fasta format is a little similar to the fastq format described, but simplified as it only has 2 lines per entry: 1) a "contig" ID that must be preceded by a ">" character; and then 2) the sequence. Here is an example of the first 2 entries:
+The primary output of the assembly process that we will move forward with will be a fasta file that holds the contigs of our assembly. The fasta format is a little similar to the fastq format described above, but simplified as it only has 2 lines per entry: 1) a "contig" ID that must be preceded by a ">" character; and then 2) the sequence. Here is an example of the first 2 entries of a fasta file:
 
 ```
 >contig_1

@@ -258,7 +258,8 @@ And here is how we would run our assembly with the `spades` program. This is com
 Because we skipped that for time purposes, here we are going to copy over a pre-run version that was done exactly as noted above. The main output assembled file is called "contigs.fasta". Here we are making a copy of that file with a sample-specific name and putting it into the "assembly/" directory we created earlier:
 
 ```bash
-cp /opt/reference-dbs/processed/${GENOME_ID}/spades-output/contigs.fasta assembly/${GENOME_ID}-full-spades.fasta
+cp /opt/reference-dbs/processed/${GENOME_ID}/spades-output/contigs.fasta \
+   assembly/${GENOME_ID}-full-spades.fasta
 ```
 
 ```bash

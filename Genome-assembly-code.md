@@ -102,10 +102,10 @@ cd ~/genome-assembly
 Previously, we used `mkdir` with just one argument, in order to make one directory. But we can add multiple like this to create them all at once.
 
 ```bash
-mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads
+mkdir -p raw-reads fastqc-outputs assembly annotations filtered-reads gtdb-output
 ```
 
-The `-p` option just tells it to do it without reporting an error to us if a directory exists already.
+The `-p` option just tells it to do it without reporting an error to us if a directory exists already, which can be helpful if we end up running this line again for any reason.
 
 **Copying over the starting reads**
 
@@ -257,7 +257,7 @@ And here is how we would run our assembly with the `spades` program. This is com
 Because we skipped that for time purposes, here we are going to copy over a pre-run version that was done exactly as noted above. The main output assembled file is called "contigs.fasta". Here we are making a copy of that file with a sample-specific name and putting it into the "assembly/" directory we created earlier:
 
 ```bash
-cp /opt/reference-dbs/processed/${GENOME_ID}/spades-output/contigs.fasta assembly/${GENOME_ID}-spades.fasta
+cp /opt/reference-dbs/processed/${GENOME_ID}/spades-output/contigs.fasta assembly/${GENOME_ID}-full-spades.fasta
 ```
 
 ```bash
@@ -270,7 +270,7 @@ It can be helpful to generate some summary statistics about our assembly. There 
 
 ```bash
 bit-summarize-assembly -o assembly/${GENOME_ID}-assembly-stats.tsv \
-                       assembly/${GENOME_ID}-spades.fasta
+                       assembly/${GENOME_ID}-full-spades.fasta
 ```
 
 > **CODE BREAKDOWN**
@@ -310,6 +310,37 @@ When talking about L50 or N50, the "50" is referring to 50% of the total assembl
 - *N50 is a statistic stating that 50% of the entire assembly is contained in contigs X length or larger.* We know from above that 3 contigs are needed to reach that 50%-of-the-assembly threshold, so here we just want to report the length of the shortest of those. So the N50 would be 8 (which is the size of the contig, along with all larger contigs, that contains at least 50% of the total assembly).
 
 As mentioned, no metric is perfect for summarizing an assembly, and these numbers are really comparable across assemblies of different samples or genomes (because different genomes will assemble differently based on their content). But these are some of the common things that are used to try to summarize them.
+
+**Filtering out small contigs**
+Some contigs that assembled are likely to be very small, and not that informative. So often we will want to run a filtering step where we remove short contigs. There is no set number that is always appropriate, but using 500 or 1,000 as a minimum length is common. We'll use 1,000 here:
+
+```bash
+bit-filter-seqs-by-length -i assembly/${GENOME_ID}-full-spades.fasta -o assembly/${GENOME_ID}-spades.fasta
+```
+
+It's not unusual for that to remove a lot of contigs, but since they are small, it's probably not a lot in terms of the total size. Let's run another summary to see how it compares to the original one:
+
+```bash
+bit-summarize-assembly -o assembly/${GENOME_ID}-both-assemblies-stats.tsv \
+                       assembly/*.fasta
+```
+
+> **CODE BREAKDOWN**
+> - `bit-summarize-assembly` - the base command we are using
+>   - `-o` - where we specify the output file name
+>   - then, by using the `*` wildcard, it is finding all files that end with ".fasta" in the "assembly/" directory and passing those in as positional arguments
+
+And we can look at that file with `column` like we did above:
+
+```bash
+column -t -s $'\t' assembly/${GENOME_ID}-both-assemblies-stats.tsv
+```
+
+> **CODE BREAKDOWN**
+> - `column` - the base command we are using
+>   - `-t` - telling the program to try to make a table
+>   - `-s $'\t'` - this is the funny looking way we tell the program the separator it should expect is the tab character
+
 
 Now let's exit this particular environment:
 
@@ -381,12 +412,12 @@ Here we will use the Genome Taxonomy Database (a comprehensive bacterial and arc
 conda activate gtdbtk
 ```
 
-This might take less than a minute, or up to a few minutes for some. Here is how we can run this program:
+This can take anywhere from 10 seconds up to 30 minutes for some of our genomes (depending on how similar they are to genomes in the reference database). So we are going to skip it for now, and copy over a pre-computed result. But here is how we would run it: 
 
 ```bash
-gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
-                   --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
-                   -x fasta --cpus 16
+# gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
+#                    --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
+#                    -x fasta --cpus 16
 ```
 
 > **CODE BREAKDOWN**
@@ -399,7 +430,7 @@ gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
 >     - `--cpus` - where we specify the number of cpus to use when it can run jobs in parallel
 
 
-Once again there is quite a bit of output produced, which we can see in the output directory:
+And this line will copy over the primary output table:
 
 ```bash
 ls gtdb-output/
@@ -408,12 +439,12 @@ ls gtdb-output/
 But we are primary interested in the taxonomic classification which we can cut out of this file:
 
 ```bash
-cut -f 1,2 gtdb-output/gtdbtk.bac120.summary.tsv
+cut -f 1,2 gtdb-output/gtdbtk.bac120.summary.tsv | column -t
 ```
 
-And we should see the taxonomy at all the standard ranks, from Domain ("d__") down to Species ("s__") if it was able to classify down to the species level (also note that the species designation includes the genus and species). 
+And we should see the taxonomy at all the standard ranks, from Domain ("d__") down to Species ("s__") – if it was able to classify down to the species level (also note that the species designation includes the genus and species). 
 
-If you have a species designation, go to [NCBI's genome page](https://www.ncbi.nlm.nih.gov/genome) and search for that genus and species. If you can get to a page similar [to this](https://www.ncbi.nlm.nih.gov/genome/?term=Bacillus+licheniformis), but that is appropriate for your genus and species, then you might be able to find a median value for the size of genomes that are stored in NCBI. If so, how does that reported median value compare to the genome assembly size you got? We can see that again in this file:
+If you have a species designation, go to [NCBI's genome page](https://www.ncbi.nlm.nih.gov/genome) and search for that genus and species. If you don't have a species designation, try searching for the genus, or whatever is listed last. If you can get to a page similar [to this](https://www.ncbi.nlm.nih.gov/genome/?term=Bacillus+licheniformis), but that is appropriate for your genus and species, then you might be able to find a median value for the size of genomes that are stored in NCBI. If so, how does that reported median value compare to the genome assembly size you got? We can see that again in this file:
 
 ```bash
 column -t -s $'\t' assembly/${GENOME_ID}-assembly-stats.tsv
@@ -471,7 +502,7 @@ conda deactivate
 
 ---
 
-## Ok, now what?
+## Ok, so now what?
 
 This was all standard processing for assembling and annotating a bacterial or archaeal genome. If there were specific functions we were interested in, we could start looking for them. Or if there were specific questions we already had about our genome, like maybe how it compares to some other genomes, we could start investigating those questions. Often, if we are sequencing a new genome, the above may be all we might want to do for now. And next we might just want to upload our assembly and annotations to some database so that it is archived and available to the world 👍 
 

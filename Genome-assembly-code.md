@@ -316,7 +316,8 @@ Some contigs that assembled are likely to be very small, and not that informativ
 
 ```bash
 bit-filter-seqs-by-length -i assembly/${GENOME_ID}-full-spades.fasta \
-                          -o assembly/${GENOME_ID}-spades.fasta
+                          -o assembly/${GENOME_ID}-spades.fasta \
+                          -m 1000
 ```
 
 It's not unusual for that to remove a lot of contigs, but since they are small, it's probably not a lot in terms of the total size. Let's run another summary to see how it compares to the original one:

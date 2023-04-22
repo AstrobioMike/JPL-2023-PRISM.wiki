@@ -435,10 +435,10 @@ This can take anywhere from 10 seconds up to 30 minutes for some of our genomes 
 And this line will copy over the primary output table:
 
 ```bash
-ls gtdb-output/
+cp /opt/reference-dbs/processed/${GENOME_ID}/gtdb-output/gtdbtk.bac120.summary.tsv gtdb-output/
 ```
 
-But we are primary interested in the taxonomic classification which we can cut out of this file:
+Which has quite a bit in it, but we can cut out the first two columns which have our genome filename and the assigned taxonomy like so:
 
 ```bash
 cut -f 1,2 gtdb-output/gtdbtk.bac120.summary.tsv | column -t

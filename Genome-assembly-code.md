@@ -315,7 +315,8 @@ As mentioned, no metric is perfect for summarizing an assembly, and these number
 Some contigs that assembled are likely to be very small, and not that informative. So often we will want to run a filtering step where we remove short contigs. There is no set number that is always appropriate, but using 500 or 1,000 as a minimum length is common. We'll use 1,000 here:
 
 ```bash
-bit-filter-seqs-by-length -i assembly/${GENOME_ID}-full-spades.fasta -o assembly/${GENOME_ID}-spades.fasta
+bit-filter-seqs-by-length -i assembly/${GENOME_ID}-full-spades.fasta \
+                          -o assembly/${GENOME_ID}-spades.fasta
 ```
 
 It's not unusual for that to remove a lot of contigs, but since they are small, it's probably not a lot in terms of the total size. Let's run another summary to see how it compares to the original one:

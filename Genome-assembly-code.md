@@ -410,15 +410,13 @@ conda deactivate
 
 ## Assigning a genome-level taxonomy
 
-Here we will use the Genome Taxonomy Database (a comprehensive bacterial and archaeal taxonomic database) to assign taxonomy to our isolate genome. First let's activate the environment that holds the program we need:
+Here we will use the Genome Taxonomy Database (a comprehensive bacterial and archaeal taxonomic database) to assign taxonomy to our isolate genome. 
+
+This can take anywhere from 10 seconds up to 30 minutes for some of our genomes (depending on how similar our genome is to the genomes in the reference database). So we are going to skip it for now, and copy over a pre-computed result. But here is how we would run it: 
 
 ```bash
-conda activate gtdbtk
-```
+# conda activate gtdbtk
 
-This can take anywhere from 10 seconds up to 30 minutes for some of our genomes (depending on how similar they are to genomes in the reference database). So we are going to skip it for now, and copy over a pre-computed result. But here is how we would run it: 
-
-```bash
 # gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
 #                    --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
 #                    -x fasta --cpus 16
@@ -437,27 +435,22 @@ This can take anywhere from 10 seconds up to 30 minutes for some of our genomes 
 And this line will copy over the primary output table:
 
 ```bash
-cp /opt/reference-dbs/processed/${GENOME_ID}/gtdb-output/gtdbtk.bac120.summary.tsv gtdb-output/
+cp /opt/reference-dbs/processed/${GENOME_ID}/gtdb-output/gtdbtk.bac120.summary.tsv \
+   gtdb-output/
 ```
 
-Which has quite a bit in it, but we can cut out the first two columns which have our genome filename and the assigned taxonomy like so:
+Which has quite a bit in it, but we can cut out the first two columns which have our input genome filename prefix and the assigned taxonomy like so:
 
 ```bash
 cut -f 1,2 gtdb-output/gtdbtk.bac120.summary.tsv | column -t
 ```
 
-And we should see the taxonomy at all the standard ranks, from Domain ("d__") down to Species ("s__") – if it was able to classify down to the species level (also note that the species designation includes the genus and species). 
+And we should see the taxonomy at all the standard ranks, from Domain ("d__") down to Species ("s__") – if it was able to classify down to the species level. If our newly sequenced genome isn't similar enough to anything else in the reference database, it may not have a species designation, or genus, and so on, depending on how different it is.
 
-If you have a species designation, go to [NCBI's genome page](https://www.ncbi.nlm.nih.gov/genome) and search for that genus and species. If you don't have a species designation, try searching for the genus, or whatever is listed last. If you can get to a page similar [to this](https://www.ncbi.nlm.nih.gov/genome/?term=Bacillus+licheniformis), but that is appropriate for your genus and species, then you might be able to find a median value for the size of genomes that are stored in NCBI. If so, how does that reported median value compare to the genome assembly size you got? We can see that again in this file:
+If you do have a species designation, go to [NCBI's genome page](https://www.ncbi.nlm.nih.gov/genome) and search for that genus and species. If you don't have a species designation, try searching for the genus, or whatever is listed last. If you can get to a page similar [to this](https://www.ncbi.nlm.nih.gov/genome/?term=Bacillus+licheniformis), but that is appropriate for your taxonomy, then you might be able to find a median value for the size of genomes that are stored in NCBI. If so, how does that reported median value compare to the genome assembly size you got? We can see that again in this file:
 
 ```bash
 column -t -s $'\t' assembly/${GENOME_ID}-both-assemblies-stats.tsv
-```
-
-Now we can deactivate this environment:
-
-```bash
-conda deactivate
 ```
 
 ---

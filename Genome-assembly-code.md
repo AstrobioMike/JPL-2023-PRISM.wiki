@@ -26,7 +26,7 @@ After copying and pasting the line setting the variable for our name from [this 
 echo ${GENOME_ID}
 ```
 
-> A note on the `{}` brackets after the `$` and before our variable name. We didn't use them yesterday when we were learning about for loops, but including them like above is useful when we will be sticking our variable together with other things – which we'll be doing on this page. 
+> A note on the `{}` brackets after the `$` and before our variable name. We didn't use them in Day 1 when we were learning about For Loops, but including them like above is useful when we will be sticking our variable together with other things – which we'll be doing on this page. 
 > 
 > For example, say we wanted to append "_table" to the end of our variable. If we try to do that without the brackets:
 > 

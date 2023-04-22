@@ -42,25 +42,24 @@ Click your name to access your cloud-computer environment. **To open in a new ta
 
 | User | IP | Genome ID | Code to copy and paste in terminal |
 |----|----|:----:|:----:|
-| [Abigael Francois](http://149.165.174.189:8000) | 149.165.174.189 | M2020207 | `GENOME_ID="M2020207"` |
-| [Abigael Francois](http://149.165.174.189:8000) | 149.165.174.189 | M2020207 | `GENOME_ID="M2020207"` |
-| [Adrian Rhodan](http://149.165.173.25:8000) | 149.165.173.25 | M20201228 | `GENOME_ID="M20201228"` |
-| [Ambreal White](http://149.165.169.58:8000) | 149.165.169.58 | M20202087 | `GENOME_ID="M20202087"` |
-| [Aminatou Diallo](http://149.165.168.114:8000) | 149.165.168.114 | M20201282 | `GENOME_ID="M20201282"` |
-| [Andreana Jones](http://149.165.168.14:8000) | 149.165.168.14 | M20202679 | `GENOME_ID="M20202679"` |
-| [Elijah Nix](http://149.165.152.170:8000) | 149.165.152.170 | M20201983 | `GENOME_ID="M20201983"` |
-| [Jer-michael Nix](http://149.165.173.142:8000) | 149.165.173.142 | M20203695 | `GENOME_ID="M20203695"` |
-| [JoAnna Dennis](http://149.165.174.151:8000) | 149.165.174.151 | M20203852 | `GENOME_ID="M20203852"` |
-| [Jordan Gatewood](http://149.165.170.65:8000) | 149.165.170.65 | M2020814 | `GENOME_ID="M2020814"` |
-| [Joshua Stanley](http://149.165.154.219:8000) | 149.165.154.219 | M20203853 | `GENOME_ID="M20203853"` |
-| [Kehinde Olawepo](http://149.165.159.32:8000) | 149.165.159.32 | M20203858 | `GENOME_ID="M20203858"` |
-| [Keneshia Johnson](http://149.165.170.74:8000) | 149.165.170.74 | M2020341 | `GENOME_ID="M2020341"` |
-| [Marshae Scott](http://149.165.159.147:8000) | 149.165.159.147 | M2020254 | `GENOME_ID="M2020254"` |
-| [Mia Lockheart](http://149.165.152.105:8000) | 149.165.152.105 | M20201281 | `GENOME_ID="M20201281"` |
-| [Ti-yanna Watson](http://149.165.159.19:8000) | 149.165.159.19 | M20203649 | `GENOME_ID="M20203649"` |
-| [Tyeshea Farmer](http://149.165.173.246:8000) | 149.165.173.246 | M2020795 | `GENOME_ID="M2020795"` |
-| [Tyhane Bedgood](http://149.165.159.156:8000) | 149.165.159.156 | M2020469 | `GENOME_ID="M2020469"` |
-| [Whitney Spencer](http://149.165.169.16:8000) | 149.165.169.16 | M20201293 | `GENOME_ID="M20201293"` |
+| [Abigael Francois](http://149.165.170.164:8000) | 149.165.170.164 | M2020207 | `GENOME_ID="M2020207"` |
+| [Adrian Rhodan](http://149.165.172.253:8000) | 149.165.172.253 | M20201228 | `GENOME_ID="M20201228"` |
+| [Ambreal White](http://149.165.170.143:8000) | 149.165.170.143 | M20202087 | `GENOME_ID="M20202087"` |
+| [Aminatou Diallo](http://149.165.169.196:8000) | 149.165.169.196 | M20201282 | `GENOME_ID="M20201282"` |
+| [Andreana Jones](http://149.165.173.35:8000) | 149.165.173.35 | M20202679 | `GENOME_ID="M20202679"` |
+| [Elijah Nix](http://149.165.169.60:8000) | 149.165.169.60 | M20201983 | `GENOME_ID="M20201983"` |
+| [Jer-michael Nix](http://149.165.170.167:8000) | 149.165.170.167 | M20203695 | `GENOME_ID="M20203695"` |
+| [JoAnna Dennis](http://149.165.170.48:8000) | 149.165.170.48 | M20203852 | `GENOME_ID="M20203852"` |
+| [Jordan Gatewood](http://149.165.173.249:8000) | 149.165.173.249 | M2020814 | `GENOME_ID="M2020814"` |
+| [Joshua Stanley](http://149.165.172.70:8000) | 149.165.172.70 | M20203853 | `GENOME_ID="M20203853"` |
+| [Kehinde Olawepo](http://149.165.175.14:8000) | 149.165.175.14 | M20203858 | `GENOME_ID="M20203858"` |
+| [Keneshia Johnson](http://149.165.170.178:8000) | 149.165.170.178 | M2020341 | `GENOME_ID="M2020341"` |
+| [Marshae Scott](http://149.165.171.69:8000) | 149.165.171.69 | M2020254 | `GENOME_ID="M2020254"` |
+| [Mia Lockheart](http://149.165.168.70:8000) | 149.165.168.70 | M20201281 | `GENOME_ID="M20201281"` |
+| [Ti-yanna Watson](http://149.165.171.214:8000) | 149.165.171.214 | M20203649 | `GENOME_ID="M20203649"` |
+| [Tyeshea Farmer](http://149.165.172.13:8000) | 149.165.172.13 | M2020795 | `GENOME_ID="M2020795"` |
+| [Tyhane Bedgood](http://149.165.169.92:8000) | 149.165.169.92 | M2020469 | `GENOME_ID="M2020469"` |
+| [Whitney Spencer](http://149.165.174.214:8000) | 149.165.174.214 | M20201293 | `GENOME_ID="M20201293"` |
 
 ---
 
@@ -70,15 +69,15 @@ Click your name to access your cloud-computer environment. **To open in a new ta
 
 | User | IP | Genome ID | Code to copy and paste in terminal |
 |----|----|:----:|:----:|
-| [Aicha Kaba](http://149.165.171.233:8000) | 149.165.171.233 | M2020119 | `GENOME_ID="M2020119"` |
-| [Alaa Aldamegh](http://149.165.172.31:8000) | 149.165.172.31 | M2020607 | `GENOME_ID="M2020607"` |
-| [Imaan Muhammad](http://149.165.170.16:8000) | 149.165.170.16 | M2020128 | `GENOME_ID="M2020128"` |
-| [Kaci Craft](http://149.165.171.27:8000) | 149.165.171.27 | M20201273 | `GENOME_ID="M20201273"` |
-| [Karl Thompson](http://149.165.152.211:8000) | 149.165.152.211 | M2020814 | `GENOME_ID="M2020814"` |
-| [Kashari Henry](http://149.165.169.157:8000) | 149.165.169.157 | M2020341 | `GENOME_ID="M2020341"` |
-| [Taylor Lofton](http://149.165.172.184:8000) | 149.165.172.184 | M2020890 | `GENOME_ID="M2020890"` |
-| [Victoria Porter](http://149.165.171.248:8000) | 149.165.171.248 | M2020795 | `GENOME_ID="M2020795"` |
-| [Vincent Madhlopa](http://149.165.171.223:8000) | 149.165.171.223 | M20201254 | `GENOME_ID="M20201254"` |
+| [Aicha Kaba](http://149.165.170.62:8000) | 149.165.170.62 | M2020119 | `GENOME_ID="M2020119"` |
+| [Alaa Aldamegh](http://149.165.172.3:8000) | 149.165.172.3 | M2020607 | `GENOME_ID="M2020607"` |
+| [Imaan Muhammad](http://149.165.169.137:8000) | 149.165.169.137 | M2020128 | `GENOME_ID="M2020128"` |
+| [Kaci Craft](http://149.165.173.151:8000) | 149.165.173.151 | M20201273 | `GENOME_ID="M20201273"` |
+| [Karl Thompson](http://149.165.173.184:8000) | 149.165.173.184 | M2020814 | `GENOME_ID="M2020814"` |
+| [Kashari Henry](http://149.165.172.213:8000) | 149.165.172.213 | M2020341 | `GENOME_ID="M2020341"` |
+| [Taylor Lofton](http://149.165.172.31:8000) | 149.165.172.31 | M2020890 | `GENOME_ID="M2020890"` |
+| [Victoria Porter](http://149.165.171.106:8000) | 149.165.171.106 | M2020795 | `GENOME_ID="M2020795"` |
+| [Vincent Madhlopa](http://149.165.172.6:8000) | 149.165.172.6 | M20201254 | `GENOME_ID="M20201254"` |
 
 ---
 
@@ -88,13 +87,14 @@ Click your name to access your cloud-computer environment. **To open in a new ta
 
 | User | IP | Genome ID | Code to copy and paste in terminal |
 |----|----|:----:|:----:|
-| [Mike Lee](http://149.165.171.111:8000) | 149.165.171.111 | M20201244 | `GENOME_ID="M20201244"` |
-| [Lisa Guan](http://149.165.168.250:8000) | 149.165.168.250 | M20203695 | `GENOME_ID="M20203695"` |
-| [Akemi Hinzer](http://149.165.174.13:8000) | 149.165.174.13 | M20201281 | `GENOME_ID="M20201281"` |
+| [Mike Lee](http://149.165.169.135:8000) | 149.165.169.135 | M20201244 | `GENOME_ID="M20201244"` |
+| [Lisa Guan](http://149.165.170.96:8000) | 149.165.170.96 | M20203695 | `GENOME_ID="M20203695"` |
+| [Akemi Hinzer](http://149.165.168.110:8000) | 149.165.168.110 | M20201281 | `GENOME_ID="M20201281"` |
+
 
 <!--
-Backups available for 15-Apr
-149.165.169.56
-149.165.169.109
-149.165.172.175
+Backups available for 22-Apr
+149.165.173.241
+149.165.175.37
+149.165.174.173
 -->

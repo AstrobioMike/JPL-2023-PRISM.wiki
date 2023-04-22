@@ -449,7 +449,7 @@ And we should see the taxonomy at all the standard ranks, from Domain ("d__") do
 If you have a species designation, go to [NCBI's genome page](https://www.ncbi.nlm.nih.gov/genome) and search for that genus and species. If you don't have a species designation, try searching for the genus, or whatever is listed last. If you can get to a page similar [to this](https://www.ncbi.nlm.nih.gov/genome/?term=Bacillus+licheniformis), but that is appropriate for your genus and species, then you might be able to find a median value for the size of genomes that are stored in NCBI. If so, how does that reported median value compare to the genome assembly size you got? We can see that again in this file:
 
 ```bash
-column -t -s $'\t' assembly/${GENOME_ID}-assembly-stats.tsv
+column -t -s $'\t' assembly/${GENOME_ID}-both-assemblies-stats.tsv
 ```
 
 Now we can deactivate this environment:

@@ -39,7 +39,7 @@ The computational parts of these workshops take place over 2 days on 3 separate 
 | Day 1 | 15-Apr (Saturday) | 10:00-2:30 ET | 11:30-11:45; 1:00-1:30 ET | 
 | Day 2 | 22-Apr (Saturday) | 10:00-1:00 ET | 11:30-11:45 |
 
-**CalPolyPomona**
+**CalPoly Pomona**
 | Day | Date | Time (**PT**) | Planned Breaks (**PT**) |
 |----|----|----|----|
 | Day 1 | 28-Apr (Friday) | 9:00-12:00; 2:00-4:00 PT | 10:30-10:45; 12:00-2:00 PT | 

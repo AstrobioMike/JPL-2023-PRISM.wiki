@@ -17,7 +17,7 @@
 | Read-quality assessment | [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) |
 | Read trimming/filtering | [fastp](https://github.com/OpenGene/fastp) |
 | Genome assembly | [spades](https://github.com/ablab/spades) |
-| Assembly summary | [bit](https://github.com/AstrobioMike/bit) |
+| Assembly summary and filtering | [bit](https://github.com/AstrobioMike/bit) |
 | Assembly quality assessment | [checkm2](https://github.com/chklovski/CheckM2) |
 | Genome taxonomy assignment | [gtdbtk](https://github.com/Ecogenomics/GTDBTk) |
 | Genome annotation | [bakta](https://github.com/oschwengers/bakta) |

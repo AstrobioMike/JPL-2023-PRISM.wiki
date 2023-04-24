@@ -6,7 +6,7 @@
 <br>
 
 
-The 2023 JPL **P**reparing for **R**esearch in **S**pace **M**icrobiology (PRISM) program in collaboration with [GeneLab](https://osdr.nasa.gov/bio/) takes place at various times and locations over roughly March through May. There are hands-on lab components where we will extract DNA from microbial isolates recovered from spacecraft-assembly clean rooms, and then a bioinformatics component where we will cover the fundamentals of working at a Unix-like command line and perform assembly and annotation of our new isolate genomes!
+The 2023 JPL **P**reparing for **R**esearch in **S**pace **M**icrobiology (PRISM) program in collaboration with [GeneLab](https://osdr.nasa.gov/bio/) takes place at various times and locations over roughly March through April. There are hands-on lab components where we will extract DNA from microbial isolates recovered from spacecraft-assembly clean rooms, and then a bioinformatics component where we will cover the fundamentals of working at a Unix-like command line and perform assembly and annotation of our new isolate genomes!
 
 This wiki serves as the central hub for the computational parts of the 2023 PRISM program 🙂
 

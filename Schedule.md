@@ -48,7 +48,7 @@ The computational parts of these workshops take place over 2 days on 3 separate 
 
 ---
 
-> Mike will be free to chat during any breaks and after scheduled ending times. This can include chats about any of the conceptual things we went over, setting things up on your own computer, or anything else!
+> Mike will be free to chat during any breaks and after scheduled ending times. This can include chats about any of the conceptual things we went over, setting things up on your own computer, or anything else! Also feel free to reach out to me anytime afterwards: Mike.Lee\<at\>nasa\<dot\>gov 🙂
 
 
 <!--

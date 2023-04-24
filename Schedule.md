@@ -67,7 +67,8 @@ Planned breaks for days that are 10 AM to 4 PM ET:
 
 ---
 
-**Day 1** will include a comprehensive introduction to the Unix-like command line going through my [Unix Crash Course](https://astrobiomike.github.io/unix/unix-intro).
+**Day 1** will include a comprehensive introduction to the Unix-like command line going through my [Unix Crash Course](https://astrobiomike.github.io/unix/unix-intro)
+- We'll be doing this together with our [cloud-computing resources](accessing-our-cloud-computers), which are only live while we're working together. But there are other computational resources that will always be available for this at the start of the material on the [first page](https://astrobiomike.github.io/unix/getting-started), if wanting to return to this in the future.
 
 **Day 2** will involve us discussing the process we are going to do on the [Genome assembly overview page](genome-assembly-overview) and then assembling and annotating our genomes working at the command line on the [Genome assembly code page](genome-assembly-code).
 

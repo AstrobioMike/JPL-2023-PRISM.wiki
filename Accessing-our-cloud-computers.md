@@ -38,7 +38,7 @@ And now we're ready to rock 🙂
 
 **CalPoly Pomona**
 
-Click your name to access your cloud-computer environment. To open in a new tab and keep this page here, use `CMD + click` on Mac or `CTRL + click` on Windows. 
+Click your name in the table below to access your cloud-computing environment. To open it in a new tab and keep this page here, use `CMD + click` on Mac or `CTRL + click` on Windows. 
 
 **This table will be filled in before we meet!**
 

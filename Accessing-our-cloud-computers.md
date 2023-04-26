@@ -40,9 +40,9 @@ And now we're ready to rock 🙂
 
 Click your name to access your cloud-computer environment. To open in a new tab and keep this page here, use `CMD + click` on Mac or `CTRL + click` on Windows. 
 
+**This table will be filled in before we meet!**
+
 | User | IP | Genome ID | Code to set our genome variable |
 |----|----|:----:|:----:|
-
-**This table will be filled in before we meet!**
 
 ---

@@ -40,9 +40,31 @@ And now we're ready to rock 🙂
 
 Click your name in the table below to access your cloud-computing environment. To open it in a new tab and keep this page here, use `CMD + click` on Mac or `CTRL + click` on Windows. 
 
-**This table will be filled in before we meet!**
-
 | User | IP | Genome ID | Code to set our genome variable |
 |----|----|:----:|:----:|
+| [Adam Sanders](http://149.165.169.90:8000) | 149.165.169.90 | M20201246 | `GENOME_ID="M20201246"` |
+| [Aiden Daniels](http://149.165.173.184:8000) | 149.165.173.184 | M20204104 | `GENOME_ID="M20204104"` |
+| [Akemi Hinzer](http://149.165.172.15:8000) | 149.165.172.15 | M20201983 | `GENOME_ID="M20201983"` |
+| [Brennan Ortega](http://149.165.168.129:8000) | 149.165.168.129 | M2020424 | `GENOME_ID="M2020424"` |
+| [Carolina Zhang](http://149.165.175.53:8000) | 149.165.175.53 | M2020881 | `GENOME_ID="M2020881"` |
+| [Chi Doan](http://149.165.171.38:8000) | 149.165.171.38 | M20204107 | `GENOME_ID="M20204107"` |
+| [Chloe Cornejo](http://149.165.173.214:8000) | 149.165.173.214 | M2020218 | `GENOME_ID="M2020218"` |
+| [George Mariscal](http://149.165.169.129:8000) | 149.165.169.129 | M20203617 | `GENOME_ID="M20203617"` |
+| [Irene Tran](http://149.165.171.250:8000) | 149.165.171.250 | M20203649 | `GENOME_ID="M20203649"` |
+| [Isabella Goveia](http://149.165.170.9:8000) | 149.165.170.9 | M2020711 | `GENOME_ID="M2020711"` |
+| [Jaclyn Fritz](http://149.165.169.223:8000) | 149.165.169.223 | M2020612 | `GENOME_ID="M2020612"` |
+| [Jake Dohemann](http://149.165.168.116:8000) | 149.165.168.116 | M20201228 | `GENOME_ID="M20201228"` |
+| [Jennifer Chiu](http://149.165.173.241:8000) | 149.165.173.241 | M20202679 | `GENOME_ID="M20202679"` |
+| [Joshua Urbano](http://149.165.171.154:8000) | 149.165.171.154 | M20204210 | `GENOME_ID="M20204210"` |
+| [Katherine Anderson](http://149.165.175.71:8000) | 149.165.175.71 | M2020254 | `GENOME_ID="M2020254"` |
+| [Kelly Ngo](http://149.165.174.170:8000) | 149.165.174.170 | M20203858 | `GENOME_ID="M20203858"` |
+| [Lisa Guan](http://149.165.170.159:8000) | 149.165.170.159 | M20202087 | `GENOME_ID="M20202087"` |
+| [Mike Lee](http://149.165.171.11:8000) | 149.165.171.11 | M20202814 | `GENOME_ID="M20202814"` |
+| [Rita Zaarour](http://149.165.175.24:8000) | 149.165.175.24 | M20201244 | `GENOME_ID="M20201244"` |
+| [Tatiana Vargas](http://149.165.169.70:8000) | 149.165.169.70 | M20204109 | `GENOME_ID="M20204109"` |
+| [Virginia Jacinto](http://149.165.171.86:8000) | 149.165.171.86 | M20203859 | `GENOME_ID="M20203859"` |
+| [Wei-Jen Lin](http://149.165.169.83:8000) | 149.165.169.83 | M2020207 | `GENOME_ID="M2020207"` |
+| [William Chan](http://149.165.174.193:8000) | 149.165.174.193 | M20203528 | `GENOME_ID="M20203528"` |
+| [Yulisa Penaloza](http://149.165.171.36:8000) | 149.165.171.36 | M20204108 | `GENOME_ID="M20204108"` |
 
 ---

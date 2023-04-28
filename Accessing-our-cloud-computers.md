@@ -66,12 +66,13 @@ Click your name in the table below to access your cloud-computing environment. T
 | [Wei-Jen Lin](http://149.165.169.83:8000) | 149.165.169.83 | M2020207 | `GENOME_ID="M2020207"` |
 | [William Chan](http://149.165.174.193:8000) | 149.165.174.193 | M20203528 | `GENOME_ID="M20203528"` |
 | [Yulisa Penaloza](http://149.165.171.36:8000) | 149.165.171.36 | M20204108 | `GENOME_ID="M20204108"` |
+| [Javier](http://149.165.170.118:8000) | 149.165.170.118 |  M2020254 | `GENOME_ID="M2020254"` |
 
 ---
 
 <!--
 backups
-149.165.170.118
+
 149.165.174.106
 149.165.169.71
 -->

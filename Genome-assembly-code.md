@@ -345,6 +345,12 @@ column -t -s $'\t' assembly/${GENOME_ID}-both-assemblies-stats.tsv
 >   - `-t` - telling the program to try to make a table
 >   - `-s $'\t'` - this is the funny looking way we tell the program the separator it should expect is the tab character
 
+We'll be using the filtered genome moving forward, so we're going to remove the unfiltered one here:
+
+```bash
+rm assembly/${GENOME_ID}-full-spades.fasta
+```
+
 
 Now let's exit this particular environment:
 
@@ -412,14 +418,14 @@ conda deactivate
 
 Here we will use the Genome Taxonomy Database (a comprehensive bacterial and archaeal taxonomic database) to assign taxonomy to our isolate genome. 
 
-This can take anywhere from 10 seconds up to 30 minutes for some of our genomes (depending on how similar our genome is to the genomes in the reference database). So we are going to skip it for now, and copy over a pre-computed result. But here is how we would run it: 
+This might take only about 10 seconds or up to maybe a few minutes for some of our genomes (depending on how similar our genome is to the genomes in the reference database). Here is how we can activate the conda environment and then run the program:
 
 ```bash
-# conda activate gtdbtk
+conda activate gtdbtk
 
-# gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
-#                    --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
-#                    -x fasta --cpus 16
+gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
+                   --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
+                   -x fasta --cpus 16
 ```
 
 > **CODE BREAKDOWN**
@@ -432,12 +438,6 @@ This can take anywhere from 10 seconds up to 30 minutes for some of our genomes 
 >     - `--cpus` - where we specify the number of cpus to use when it can run jobs in parallel
 
 
-And this line will copy over the primary output table:
-
-```bash
-cp /opt/reference-dbs/processed/${GENOME_ID}/gtdb-output/gtdbtk.bac120.summary.tsv \
-   gtdb-output/
-```
 
 Which has quite a bit in it, but we can cut out the first two columns which have our input genome filename prefix and the assigned taxonomy like so:
 
@@ -451,6 +451,12 @@ If you do have a species designation, go to [NCBI's genome page](https://www.ncb
 
 ```bash
 column -t -s $'\t' assembly/${GENOME_ID}-both-assemblies-stats.tsv
+```
+
+And deactivating that environment:
+
+```bash
+conda deactivate
 ```
 
 ---

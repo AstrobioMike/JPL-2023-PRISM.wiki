@@ -18,7 +18,7 @@ This figure depicts a simplified overview of bacterial genome sequencing and ass
 
 <a href="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/genome-assembly-overview.png"><img width="95%" src="https://github.com/AstrobioMike/JPL-2023-PRISM/blob/main/images/genome-assembly-overview.png"></a>  
 
-You folks already performed the extract DNA step, and the sequencing facility sequenced the DNA for us and sent us "reads" (the short fragments of DNA that were sequenced).
+You folks already performed the DNA extraction step, and the sequencing facility sequenced the DNA for us and sent us "reads" (the short fragments of DNA that were sequenced).
 
 The below is a high-level view of the process we're going to take to go from these reads to having an assembled genome.
 

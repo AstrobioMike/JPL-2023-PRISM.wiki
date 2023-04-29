@@ -56,7 +56,7 @@ Click your name in the table below to access your cloud-computing environment. T
 | [Jake Dohemann](http://149.165.168.116:8000) | 149.165.168.116 | M20201228 | `GENOME_ID="M20201228"` |
 | [Jennifer Chiu](http://149.165.173.241:8000) | 149.165.173.241 | M20202679 | `GENOME_ID="M20202679"` |
 | [Joshua Urbano](http://149.165.171.154:8000) | 149.165.171.154 | M20204210 | `GENOME_ID="M20204210"` |
-| [Katherine Anderson](http://149.165.175.71:8000) | 149.165.175.71 | M2020254 | `GENOME_ID="M2020254"` |
+| [Katherine Anderson](http://149.165.174.106:8000) | 149.165.174.106 | M2020254 | `GENOME_ID="M2020254"` |
 | [Kelly Ngo](http://149.165.174.170:8000) | 149.165.174.170 | M20203858 | `GENOME_ID="M20203858"` |
 | [Lisa Guan](http://149.165.170.159:8000) | 149.165.170.159 | M20202087 | `GENOME_ID="M20202087"` |
 | [Mike Lee](http://149.165.171.11:8000) | 149.165.171.11 | M2020814 | `GENOME_ID="M2020814"` |
@@ -73,6 +73,6 @@ Click your name in the table below to access your cloud-computing environment. T
 <!--
 backups
 
-149.165.174.106
+
 149.165.169.71
 -->

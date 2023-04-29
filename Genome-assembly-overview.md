@@ -61,7 +61,7 @@ Because read-quality can vary, we will want to perform some quality assessment a
 
 ## Assembling our genome
 
-The process of assembly involves taking the reads we get from the sequencer, finding overlaps between them, and stitching them together into longer fragments of DNA we call "contigs" (for *contig*uous sequences). This is not a perfect process, however. Especially with short reads ("short" being a few hundred bases), there can be situations where there is not enough information to properly assemble things. 
+The process of assembly involves taking the reads we get from the sequencer, finding overlaps between them, and stitching them together into longer fragments of DNA we call "contigs" (for *contig*uous sequences). This is not a perfect process, however. Especially with short reads ("short" being a few hundred bases), there can be situations where there is not enough information to properly assemble things, like if there is a repetitive region in the genome sequence that is longer than our reads are. In places where that happens, a contig will end as it can't confidently build anymore.
 
 Because of problems like this, we don't typically get back one single contig holding an entire bacterial chromosome. It is much more common to get many, sometimes hundreds of contigs, in what can still be a "good" assembly that is very informative.
 

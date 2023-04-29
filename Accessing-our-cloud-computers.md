@@ -59,7 +59,7 @@ Click your name in the table below to access your cloud-computing environment. T
 | [Katherine Anderson](http://149.165.175.71:8000) | 149.165.175.71 | M2020254 | `GENOME_ID="M2020254"` |
 | [Kelly Ngo](http://149.165.174.170:8000) | 149.165.174.170 | M20203858 | `GENOME_ID="M20203858"` |
 | [Lisa Guan](http://149.165.170.159:8000) | 149.165.170.159 | M20202087 | `GENOME_ID="M20202087"` |
-| [Mike Lee](http://149.165.171.11:8000) | 149.165.171.11 | M20202814 | `GENOME_ID="M20202814"` |
+| [Mike Lee](http://149.165.171.11:8000) | 149.165.171.11 | M2020814 | `GENOME_ID="M2020814"` |
 | [Rita Zaarour](http://149.165.175.24:8000) | 149.165.175.24 | M20201244 | `GENOME_ID="M20201244"` |
 | [Tatiana Vargas](http://149.165.169.70:8000) | 149.165.169.70 | M20204109 | `GENOME_ID="M20204109"` |
 | [Virginia Jacinto](http://149.165.171.86:8000) | 149.165.171.86 | M20203859 | `GENOME_ID="M20203859"` |

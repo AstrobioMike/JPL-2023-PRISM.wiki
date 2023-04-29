@@ -422,7 +422,9 @@ This might take only about 10 seconds or up to maybe a few minutes for some of o
 
 ```bash
 conda activate gtdbtk
+```
 
+```bash
 gtdbtk classify_wf --genome_dir assembly/ --out_dir gtdb-output \
                    --mash_db /opt/reference-dbs/gtdbtk/gtdb-tk-r207.msh \
                    -x fasta --cpus 16

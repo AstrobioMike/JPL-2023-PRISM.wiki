@@ -103,7 +103,7 @@ Previously, we used `mkdir` with just one argument, in order to make one directo
 
 ```bash
 mkdir -p raw-reads fastqc-outputs assembly annotations \
-         filtered-reads gtdb-output bakta-output
+         filtered-reads bakta-output
 ```
 
 The `-p` option just tells it to do it without reporting an error to us if a directory exists already, which can be helpful if we end up running this line again for any reason.
